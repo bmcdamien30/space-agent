@@ -1,0 +1,32 @@
+{
+  "phase": "PHASE_3_BETA_ACTIVATION",
+  "generated_at": "2026-06-11T00:27:11.389317+00:00",
+  "source_queue": "data/queues/clean_decision_queue_2026-06-08T18-18-04-019Z.json",
+  "green_lanes": 14,
+  "total_clean_candidates": 789,
+  "by_lane": {
+    "iphone_14_pro_128_unlocked": 7,
+    "iphone_15_pro_128_unlocked": 7,
+    "macbook_air_m1_8_256": 38,
+    "macbook_air_m2_8_256": 52,
+    "meta_quest_3": 30,
+    "meta_quest_3s": 89,
+    "ps5_disc": 74,
+    "steam_deck_lcd_512gb": 69,
+    "steam_deck_oled_1tb": 101,
+    "steam_deck_oled_512gb": 91,
+    "switch_oled": 41,
+    "xbox_series_x": 55,
+    "ipad_air_5th_gen_64gb_wifi": 10,
+    "ps5_slim_disc_1tb": 125
+  },
+  "audit_required": "RISK_HIT_ROWS=0; GREEN_READY_AUDIT=1; AUDIT_EXIT=0",
+  "next_order_of_business": [
+    "Verify public beta landing page and logo",
+    "Show 14 GREEN supported lanes publicly",
+    "Invite 5-10 controlled beta users",
+    "Collect first real user receipts",
+    "Track outcomes and build market memory",
+    "Continue 14 to 20 GREEN lane expansion"
+  ]
+}
