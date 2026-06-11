@@ -99,6 +99,8 @@ function normalizeRow(r, sourceFile, fallbackLane = null) {
     currency: r.currency || r.price_currency || "USD",
     condition: r.condition || r.conditionText || null,
     listing_type: r.listing_type || r.listingType || null,
+    end_time: r.end_time || r.item_end_time || r.endTime || r.itemEndDate || r.auction_end_time || null,
+    hours_to_end: Number.isFinite(Number(r.hours_to_end)) ? Number(r.hours_to_end) : null,
     seller: r.seller || r.seller_username || r.sellerName || null,
     status,
     flags: r.flags || [],
@@ -146,6 +148,8 @@ function writeCsv(file, rows) {
     "currency",
     "condition",
     "listing_type",
+    "end_time",
+    "hours_to_end",
     "seller",
     "status",
     "source_file",
@@ -207,6 +211,8 @@ console.log("first_10:", JSON.stringify(rows.slice(0, 10).map(r => ({
   total_price: r.total_price,
   title: r.title,
   listing_type: r.listing_type,
+  end_time: r.end_time,
+  hours_to_end: r.hours_to_end,
   seller: r.seller,
   url: r.listing_url
 })), null, 2));
