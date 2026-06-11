@@ -201,6 +201,36 @@ function hoursToEndFromItemEndDate(endTime) {
 }
 
 
+
+function xboxAccessoryRejectReason(title) {
+  const t = String(title || '').toLowerCase();
+
+  const hardRejects = [
+    ['reject_dust_cover_accessory', /\bdust\s*cover\b|\bprotective\s*cover\b/],
+    ['reject_storage_expansion_card', /\bstorage\s*expansion\s*card\b|\bexpansion\s*card\b|\bwd_black\b|\bwd black\b|\bseagate\b/],
+    ['reject_skin_decal_accessory', /\bdecal\b|\bskin\s*set\b|\bconsole\s*skin\b/],
+    ['reject_mini_fridge', /\bmini\s*fridge\b/],
+    ['reject_racing_wheel_accessory', /\bracing\s*wheel\b|\bthrustmaster\b|\bferrari\s*458\b/],
+    ['reject_controller_only_timing_guard', /\b(controller|gamepad)\b/],
+    ['reject_remote_accessory', /\bremote\b/],
+    ['reject_cable_only_accessory', /\bcable\s*only\b|\bcables\s*only\b/]
+  ];
+
+  const hasConsoleSignal = /\b(console|system|home console|gaming console|1tb console|1 tb console|rrt-00001|1889)\b/.test(t);
+
+  for (const [reason, rx] of hardRejects) {
+    if (!rx.test(t)) continue;
+
+    if (reason === 'reject_controller_only_timing_guard' && hasConsoleSignal) {
+      continue;
+    }
+
+    return reason;
+  }
+
+  return null;
+}
+
 function isXboxControllerOnlyTitle(title) {
   const t = String(title || '').toLowerCase();
   const hasController = /\b(controller|gamepad)\b/.test(t);
@@ -222,6 +252,15 @@ function rowFromItem(item, classification) {
     guardedClassification.reasons = Array.from(new Set([
       ...guardedClassification.reasons,
       'reject_controller_only_timing_guard'
+    ]));
+  }
+
+  const accessoryRejectReason = xboxAccessoryRejectReason(item.title || '');
+  if (accessoryRejectReason) {
+    guardedClassification.bucket = 'reject_candidate';
+    guardedClassification.reasons = Array.from(new Set([
+      ...guardedClassification.reasons,
+      accessoryRejectReason
     ]));
   }
 
