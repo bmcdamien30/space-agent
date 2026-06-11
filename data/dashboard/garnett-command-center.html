@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garnett Work Command Center</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #111111;
+      --panel2: #181818;
+      --gold: #d6a23a;
+      --gold2: #ffcc66;
+      --text: #f5f2ea;
+      --muted: #a8a29a;
+      --green: #66e08a;
+      --red: #ff6b6b;
+      --line: rgba(214,162,58,.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(214,162,58,.18), transparent 35%),
+        linear-gradient(180deg, #090909, #020202);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .wrap {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(214,162,58,.12), rgba(20,20,20,.96));
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:after {
+      content: "MARKET ORACLE";
+      position: absolute;
+      right: -15px;
+      bottom: 8px;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,.035);
+      transform: rotate(-4deg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logoBox {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle, rgba(255,204,102,.22), rgba(0,0,0,.6));
+      color: var(--gold2);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 54px);
+      letter-spacing: -1px;
+      line-height: .95;
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mission {
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+    }
+
+    .missionTitle {
+      color: var(--gold2);
+      font-weight: 800;
+      letter-spacing: .08em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .missionText {
+      font-size: clamp(20px, 5vw, 36px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(17,17,17,.92);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 110px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.32);
+    }
+
+    .card small {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .green { color: var(--green); }
+    .gold { color: var(--gold2); }
+
+    .section {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: rgba(12,12,12,.88);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--gold2);
+      letter-spacing: .03em;
+    }
+
+    .lane {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 13px 0;
+    }
+
+    .lane:first-of-type { border-top: 0; }
+
+    .lane strong { display: block; font-size: 16px; }
+    .lane span { color: var(--muted); font-size: 13px; }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--gold2);
+      font-size: 12px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .action {
+      background: rgba(214,162,58,.08);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      color: var(--text);
+    }
+
+    code {
+      display: block;
+      white-space: pre-wrap;
+      color: var(--gold2);
+      background: rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .footer {
+      color: var(--muted);
+      text-align: center;
+      padding: 22px 8px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .wrap { padding: 12px; }
+      .hero { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand">
+        <div class="logoBox">GW</div>
+        <div>
+          <h1>Garnett Work</h1>
+          <p>The Market Oracle · Command Center v0.2</p>
+        </div>
+      </div>
+
+      <div class="mission">
+        <div class="missionTitle">Today’s Mission</div>
+        <p class="missionText">Turn clean candidates into clean decisions, then turn decisions into outcomes.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <small>Candidate Intake</small>
+          <div class="num">610</div>
+          <small>Total rows</small>
+        </div>
+        <div class="card">
+          <small>Today</small>
+          <div class="num green">151</div>
+          <small>New scout rows</small>
+        </div>
+        <div class="card">
+          <small>Decisions</small>
+          <div class="num">296</div>
+          <small>Logged</small>
+        </div>
+        <div class="card">
+          <small>Outcomes</small>
+          <div class="num gold">135</div>
+          <small>Verified</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Lane Status</h2>
+
+      <div class="lane">
+        <div>
+          <strong>PS5 Disc</strong>
+          <span>Legacy GREEN lane · existing PS5 Disc engine lane</span>
+        </div>
+        <div class="pill">GREEN</div>
+      </div>
+
+      <div class="lane">
+        <div>
+          <strong>Switch OLED</strong>
+          <span>Legacy GREEN lane · existing Switch OLED engine lane</span>
+        </div>
+        <div class="pill">GREEN</div>
+      </div>
+
+      <div class="lane">
+        <div>
+          <strong>iPad Air 5th Gen 64GB Wi-Fi</strong>
+          <span>Lane #13 · eBay Browse scout · 10 clean / 0 risky clean · commit 824bb7d</span>
+        </div>
+        <div class="pill">GREEN</div>
+      </div>
+
+      <div class="lane">
+        <div>
+          <strong>PS5 Slim Disc 1TB</strong>
+          <span>Lane #14 · eBay Browse scout · 125 clean / 0 risky clean · commit e2e7333</span>
+        </div>
+        <div class="pill">GREEN</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Clean Decision Queue</h2>
+      <div class="grid">
+        <div class="card">
+          <small>Total Clean</small>
+          <div class="num green">270</div>
+          <small>Ready / supported across visible GREEN lanes</small>
+        </div>
+        <div class="card">
+          <small>Switch OLED</small>
+          <div class="num">78</div>
+          <small>Clean</small>
+        </div>
+        <div class="card">
+          <small>PS5 Disc</small>
+          <div class="num">57</div>
+          <small>Clean</small>
+        </div>
+        <div class="card">
+          <small>iPad Air 5th Gen</small>
+          <div class="num">10</div>
+          <small>Clean</small>
+        </div>
+        <div class="card">
+          <small>PS5 Slim Disc 1TB</small>
+          <div class="num">125</div>
+          <small>Clean</small>
+        </div>
+        <div class="card">
+          <small>Caution</small>
+          <div class="num gold">Hold</div>
+          <small>Manual review only</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Next Best Action</h2>
+      <div class="actions">
+        <div class="action">1. Review the clean decision queue, lowest-risk fixed-price candidates first.</div>
+        <div class="action">2. Run Garnett decision checks in controlled batches, not chaos.</div>
+        <div class="action">3. Log PASS / FAIL / REFUSE cleanly.</div>
+        <div class="action">4. Track PASS listings for outcomes.</div>
+        <div class="action">5. Run the terminal Command Center before new scout pushes.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Safe Operator Commands</h2>
+      <p style="color: var(--muted); margin-top: 0;">Read-only or controlled safe commands. No buying, bidding, payments, or seller messaging.</p>
+
+      <code>cd /root/space-agent
+node scripts/commandCenterStatus.js</code>
+
+      <code>cd /root/space-agent
+node scripts/buildCleanDecisionQueue.js</code>
+
+      <code>cd /root/space-agent
+DRY_RUN=1 node scripts/pushScoutToCandidateIntake.js</code>
+    </section>
+
+    <div class="footer">
+      Garnett remains the truth engine. Space Agent is the cockpit. Hermes is the mechanic. Pi Node becomes a controlled helper later.
+    </div>
+  </main>
+</body>
+</html>
