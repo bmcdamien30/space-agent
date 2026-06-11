@@ -1,0 +1,15 @@
+{
+  "checkpoint": "Outcome Acceleration Tracking Seed - Xbox Series X",
+  "status": "TRACKING_SEED_APPLIED",
+  "lane": "xbox_series_x",
+  "rows_inserted": 4,
+  "duplicate_guard": "PASS",
+  "final_outcomes_written": false,
+  "approved_item_ids": [
+    "287374759306",
+    "287376449576",
+    "398031367818",
+    "137389546963"
+  ],
+  "next_phase": "After each auction end_time passes, run outcome verification. Do not create final outcomes until verification confirms ended/sold status."
+}
