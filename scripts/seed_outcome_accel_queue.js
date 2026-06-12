@@ -13,6 +13,8 @@ const OUT_PATH = path.join(ROOT, 'data', 'outcome_accel_seed_report_latest.json'
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/+$/, '') || '';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE || '';
 const APPLY = process.argv.includes('--apply');
+const ALLOW_OBSERVATION_ONLY = process.env.OUTCOME_SEED_ALLOW_OBSERVATION_ONLY === '1';
+const REQUIRE_DECISION_ID = !ALLOW_OBSERVATION_ONLY;
 const GLOBAL_MAX = Number((process.argv.find((arg) => arg.startsWith('--global-max=')) || '').split('=')[1] || 25);
 const PER_LANE_MAX = Number((process.argv.find((arg) => arg.startsWith('--per-lane-max=')) || '').split('=')[1] || 10);
 
@@ -100,8 +102,8 @@ async function insertRows(rows) {
       if (!lane) return null;
 
       return {
-        decision_id: null,
-        trace_id: randomUUID(),
+        decision_id: row.decision_id || null,
+        trace_id: row.trace_id || randomUUID(),
         listing_url: listingUrl,
         item_id: itemId,
         lane,
@@ -132,6 +134,7 @@ async function main() {
   const selectedRows = [];
   let skippedDupTracking = 0;
   let skippedExistingOutcome = 0;
+  let skippedNoDecisionId = 0;
   let invalidRows = 0;
 
   for (const row of hotQueue) {
@@ -151,8 +154,17 @@ async function main() {
       skippedExistingOutcome++;
       continue;
     }
+    const decisionId = row.decision_id || row.decisionId || null;
+    const traceId = row.trace_id || row.traceId || null;
+    if (REQUIRE_DECISION_ID && !decisionId) {
+      skippedNoDecisionId++;
+      row.insert_status = 'OUTCOME_INELIGIBLE_NO_DECISION_ID';
+      continue;
+    }
     selectedRows.push({
       lane: row.lane,
+      decision_id: decisionId,
+      trace_id: traceId,
       item_id: itemId,
       listing_url: row.listing_url,
       priority_score: row.priority_score,
@@ -194,10 +206,16 @@ async function main() {
       rows_selected: selectedRows.length,
       rows_skipped_duplicate_tracking: skippedDupTracking,
       rows_skipped_existing_outcome: skippedExistingOutcome,
+      rows_skipped_no_decision_id: skippedNoDecisionId,
       rows_invalid: invalidRows,
       rows_inserted: inserted,
     },
     by_lane: byLane,
+    guardrails: {
+      require_decision_id: REQUIRE_DECISION_ID,
+      allow_observation_only: ALLOW_OBSERVATION_ONLY,
+      rule: 'No decision_id, no outcome-eligible tracking seed',
+    },
     blocker: applyBlocker,
     selected_rows: selectedRows,
   };

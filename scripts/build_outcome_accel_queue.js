@@ -142,6 +142,8 @@ function buildLocalSources() {
       hours_to_end: typeof row.hours_to_end === 'number' ? row.hours_to_end : Number(row.hours_to_end),
       source_file: path.relative(ROOT, cleanQueueFile),
       source_row_id: `shared_clean_queue_${index + 1}`,
+      decision_id: row.decision_id || row.decisionId || null,
+      trace_id: row.trace_id || row.traceId || null,
     };
   });
 
@@ -487,6 +489,8 @@ async function main() {
       priority_reasons: [],
       source_file: row.source_file,
       source_row_id: row.source_row_id,
+      decision_id: row.decision_id || null,
+      trace_id: row.trace_id || null,
       already_tracked: false,
       already_resolved: false,
       enrichment_status: row.enrichment_status,
