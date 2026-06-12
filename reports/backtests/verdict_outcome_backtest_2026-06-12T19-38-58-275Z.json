@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-06-12T19:38:58.275Z",
+  "mode": "read_only",
+  "no_db_writes": true,
+  "decisions_loaded": 13446,
+  "outcomes_loaded": 164,
+  "linked_outcomes": 143,
+  "unlinked_outcomes": 21,
+  "verdict_distribution": {
+    "PASS": {
+      "count": 225,
+      "pct": 1.67
+    },
+    "FAIL": {
+      "count": 60,
+      "pct": 0.45
+    },
+    "REFUSE": {
+      "count": 13161,
+      "pct": 97.88
+    }
+  },
+  "confidence_distribution": {
+    "MED": 283,
+    "LOW": 13152,
+    "THIN": 11
+  },
+  "lane_distribution": {
+    "unknown": 261,
+    "switch_oled": 13153,
+    "ps5_disc": 32
+  },
+  "verdict_by_lane": {
+    "unknown": {
+      "PASS": 212,
+      "FAIL": 46,
+      "REFUSE": 3
+    },
+    "switch_oled": {
+      "REFUSE": 13148,
+      "PASS": 5
+    },
+    "ps5_disc": {
+      "FAIL": 14,
+      "PASS": 8,
+      "REFUSE": 10
+    }
+  },
+  "outcome_by_verdict": {
+    "FAIL": {
+      "count": 2,
+      "by_lane": {
+        "unknown": 2
+      },
+      "sold": 2,
+      "unsold_or_other": 0
+    },
+    "PASS": {
+      "count": 141,
+      "by_lane": {
+        "unknown": 141
+      },
+      "sold": 141,
+      "unsold_or_other": 0
+    }
+  },
+  "status_by_verdict": {
+    "FAIL": {
+      "sold": 2
+    },
+    "PASS": {
+      "sold": 140,
+      "ended_unsold": 1
+    }
+  },
+  "profit_by_verdict": {
+    "FAIL": {
+      "count_with_profit": 2,
+      "total_profit_loss": 0,
+      "positive_profit_rows": 0,
+      "negative_profit_rows": 0,
+      "zero_profit_rows": 2,
+      "sale_price_rows": 2,
+      "total_sale_price": 389.99,
+      "avg_profit_loss": 0,
+      "avg_sale_price": 195
+    },
+    "PASS": {
+      "count_with_profit": 141,
+      "total_profit_loss": 0,
+      "positive_profit_rows": 0,
+      "negative_profit_rows": 0,
+      "zero_profit_rows": 141,
+      "sale_price_rows": 141,
+      "total_sale_price": 44048.71,
+      "avg_profit_loss": 0,
+      "avg_sale_price": 312.4
+    }
+  },
+  "samples": {
+    "pass_losses": [],
+    "fail_wins": [],
+    "refuse_overrides": [],
+    "unlinked_outcomes": [
+      {
+        "id": "42fa0dc1-96cc-4253-bd48-76cb92ec4fbf",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 184.99,
+        "resale_price": 184.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:10:34.094599+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "b88aeece-b635-4fa8-b0b7-9dfc8648d54b"
+      },
+      {
+        "id": "e9f3e56f-c079-491a-8535-bc043d3a437d",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 189.99,
+        "resale_price": 189.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:10:38.611268+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "79296b48-056d-4cff-b0d6-ed3764a29fb5"
+      },
+      {
+        "id": "05aa5654-69ff-43f5-a49a-48a8ad4ec2d8",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 179.99,
+        "resale_price": 179.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:36.653136+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "40cf01d9-6f4f-4c55-a278-696f0f9edbb7"
+      },
+      {
+        "id": "192169ba-c9e6-49a1-a12c-6cd1a2f67051",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 189.99,
+        "resale_price": 189.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:39.950743+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "92caf4f9-7748-498a-aa03-c5ee56978654"
+      },
+      {
+        "id": "082e76fc-72e8-488a-b02a-6218044cda2b",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 189.99,
+        "resale_price": 189.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:41.614475+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "6432c586-204f-40f5-81f3-f447e00fe9b9"
+      },
+      {
+        "id": "9ab0737f-8fc6-4d58-8acb-f9de63d157f0",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 189.04,
+        "resale_price": 189.04,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:43.24235+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "befc9459-d58a-4459-b8cd-d450f132eeeb"
+      },
+      {
+        "id": "5fc50b24-802d-4925-bad5-51e85007c574",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 165,
+        "resale_price": 165,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:44.894213+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "5887b96d-260c-4d6e-a882-c7b4fc3c91ee"
+      },
+      {
+        "id": "8485540d-3ca5-45b6-96f0-290c0e8338e7",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 179.99,
+        "resale_price": 179.99,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:46.581375+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "677f73e7-303f-4e6f-a53c-90c3e0ce7f1e"
+      },
+      {
+        "id": "47fa69d1-d54b-40bb-9a30-ada0b17c225c",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 215,
+        "resale_price": 215,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:50.27275+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "158d5f89-3ebf-4ddb-a782-f86e0e7527ad"
+      },
+      {
+        "id": "d3a6ea78-e0f7-469a-8bbe-b887e1fce9f1",
+        "decision_id": null,
+        "outcome": null,
+        "sold_status": "sold",
+        "sale_price": 190,
+        "resale_price": 190,
+        "profit_loss": null,
+        "days_to_sale": null,
+        "sold_ts": null,
+        "created_at": "2026-05-13T12:35:51.898646+00:00",
+        "verified_by": "shadow_recheck_v1_1:api_out_of_stock_sold_qty",
+        "trace_id": "3826c110-752c-4f87-bce0-2842f8f22440"
+      }
+    ]
+  },
+  "interpretation_notes": [
+    "This is a read-only backtest join by outcomes.decision_id -> decisions.id.",
+    "If linked_outcomes is low, older outcomes may not be decision-linked and cannot prove verdict performance cleanly.",
+    "PASS losses, FAIL wins, and REFUSE overrides are the first rows to autopsy.",
+    "This report does not expose scoring rules, lane rules, or private recipe."
+  ]
+}
