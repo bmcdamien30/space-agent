@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-06-12T18:00:47.213Z",
+  "source_report": "reports/outcome_sentinel/sentinel_v0_2026-06-12T18-00-40-162Z.json",
+  "mode": "ended_observation_insert_preview_only",
+  "no_db_writes": true,
+  "no_outcome_insert": true,
+  "no_shadow_update": true,
+  "rows_previewed": 9,
+  "rows": [
+    {
+      "item_id": "168332037372",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 299.99,
+      "observed_end_time": "2026-04-26T03:32:45.000Z",
+      "title": "Sony PlayStation 5 Disc Edition PS5 825GB Console Gaming System Only CFI-1115A",
+      "itemWebUrl": "https://www.ebay.com/itm/168332037372",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "178043489420",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 328.5,
+      "observed_end_time": "2026-05-12T21:21:17.000Z",
+      "title": "Sony PlayStation 5 White Gaming Console Disc Edition 667GBNO NO CONTROLLERS",
+      "itemWebUrl": "https://www.ebay.com/itm/178043489420",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "397858375493",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 315,
+      "observed_end_time": "2026-05-27T18:01:55.000Z",
+      "title": "USED PS5 Disk Edition 825tb console w/ cables and stand NO CONTROLLER",
+      "itemWebUrl": "https://www.ebay.com/itm/397858375493",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "257428757320",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 299.99,
+      "observed_end_time": "2026-05-03T18:11:45.000Z",
+      "title": "Sony PlayStation 5 Disc Edition Console w Cables Model CFI-1115A - NO Controller",
+      "itemWebUrl": "https://www.ebay.com/itm/257428757320",
+      "buyingOptions": [
+        "FIXED_PRICE"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "168006236644",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 329.87,
+      "observed_end_time": "2026-05-22T18:49:01.000Z",
+      "title": "Sony PlayStation 5 Digital Edition PS5 825GB Console CFI-1115B No Controller ",
+      "itemWebUrl": "https://www.ebay.com/itm/168006236644",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "267640391551",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 339.99,
+      "observed_end_time": "2026-05-22T17:36:09.000Z",
+      "title": "Sony PlayStation 5 PS5 CFI-1115A Blu-Ray Disc Edition Video Game Console",
+      "itemWebUrl": "https://www.ebay.com/itm/267640391551",
+      "buyingOptions": [
+        "FIXED_PRICE"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "377136774403",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 329.99,
+      "observed_end_time": "2026-04-29T00:13:51.000Z",
+      "title": "•Read First•SONY PS5 PLAYSTATION 5 SYSTEM DISC CFI-1215A",
+      "itemWebUrl": "https://www.ebay.com/itm/377136774403",
+      "buyingOptions": [
+        "FIXED_PRICE"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "147046656561",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 374.99,
+      "observed_end_time": "2026-05-04T21:27:28.000Z",
+      "title": "Sony PlayStation 5 Disc Edition 825GB Home Console with Stand - White",
+      "itemWebUrl": "https://www.ebay.com/itm/147046656561",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    },
+    {
+      "item_id": "318183723738",
+      "lane": "ps5_disc",
+      "source": "ebay_browse",
+      "observed_status": "ended",
+      "observed_price": 320,
+      "observed_end_time": "2026-04-21T22:06:39.000Z",
+      "title": "Sony PlayStation 5 Disc Edition PS5 825GB White Console Gaming System CFI-1215A",
+      "itemWebUrl": "https://www.ebay.com/itm/318183723738",
+      "buyingOptions": [
+        "FIXED_PRICE",
+        "BEST_OFFER"
+      ],
+      "condition": "Used",
+      "tracking_rows": 1,
+      "verification_rows": 0,
+      "preview_only": true,
+      "no_db_write": true
+    }
+  ]
+}
