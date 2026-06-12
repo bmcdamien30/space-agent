@@ -1,0 +1,937 @@
+
+:root{--bg:#050505;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.13);--text:#f8f1df;--muted:rgba(248,241,223,.68);--gold:#d7b35a;--gold2:#f2dc91;--pass:#43d184;--fail:#ffcf5a;--refuse:#ff5e5e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 8%,rgba(215,179,90,.18),transparent 30%),radial-gradient(circle at 88% 18%,rgba(255,255,255,.08),transparent 32%),linear-gradient(180deg,#0b0b0b,#050505 60%,#020202);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}a{text-decoration:none;color:inherit}.page{width:min(1180px,calc(100% - 36px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}.brand{display:flex;gap:12px;align-items:center;font-weight:900}.brand img{width:44px;height:44px;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(215,179,90,.35),0 18px 42px rgba(215,179,90,.16)}.links{display:flex;gap:10px;flex-wrap:wrap}.pill,.btn{border:1px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--muted);background:rgba(255,255,255,.035);font-size:14px}.gold,.btn.primary{color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:rgba(215,179,90,.7);font-weight:900}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:72px 0 48px}.kicker{display:inline-flex;width:max-content;border:1px solid rgba(215,179,90,.34);border-radius:999px;padding:9px 13px;color:var(--gold2);background:rgba(215,179,90,.08);font-size:13px;font-weight:850;text-transform:uppercase;letter-spacing:.05em}h1{font-size:clamp(52px,8vw,94px);line-height:.9;letter-spacing:-.08em;margin:22px 0 18px}h2{font-size:clamp(32px,4vw,54px);line-height:.96;letter-spacing:-.06em;margin:0 0 16px}h3{font-size:22px;margin:0 0 10px}p{margin:0;color:var(--muted);font-size:18px;line-height:1.58}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border-radius:14px;font-weight:900;color:var(--text);padding:0 18px}.card,.logo-card,.receipt{border:1px solid var(--line);background:var(--panel);border-radius:26px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.32)}.logo-card{border-color:rgba(215,179,90,.24);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));overflow:hidden}.logo-stage{min-height:360px;display:grid;place-items:center;background:radial-gradient(circle,rgba(215,179,90,.18),transparent 55%)}.logo-stage img{width:min(330px,86%);filter:drop-shadow(0 28px 60px rgba(0,0,0,.5))}.stats,.grid,.verdicts,.receipt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.stat{border:1px solid var(--line);border-radius:18px;background:rgba(0,0,0,.22);padding:16px}.stat strong{display:block;color:var(--gold2);font-size:28px}.stat span{color:var(--muted);font-size:13px}.section{padding:58px 0}.verdict b{display:block;font-size:32px;margin-bottom:8px}.pass b{color:var(--pass)}.fail b{color:var(--fail)}.refuse b{color:var(--refuse)}.receipt{border-color:rgba(215,179,90,.25);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035))}.receipt-head{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.badge{height:max-content;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:950;color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold))}.receipt-grid{grid-template-columns:1fr 1fr}.field{border:1px solid var(--line);background:rgba(0,0,0,.28);border-radius:16px;padding:15px}.field label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}.field strong{font-size:17px}.steps{display:grid;gap:12px;margin-top:22px}.step{display:grid;grid-template-columns:22px 1fr;gap:12px}.dot{width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(215,179,90,.13)}.footer{border-top:1px solid var(--line);padding:42px 0;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:860px){.hero,.grid,.verdicts,.receipt-grid,.stats{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;gap:16px}.logo-stage{min-height:260px}h1{font-size:56px}}
+
+/* FABLE 5 — GOLD SHIMMER TYPE + SEAMLESS LOGO PLACEMENT */
+
+.brand-text-only {
+  gap: 0 !important;
+}
+
+.brand-text-only span {
+  font-size: 22px;
+  font-weight: 820;
+  letter-spacing: -0.045em;
+  color: #f8f1df;
+  text-shadow:
+    0 0 18px rgba(215,179,90,.22),
+    0 8px 24px rgba(0,0,0,.44);
+}
+
+.brand img {
+  display: none !important;
+}
+
+h1 {
+  font-weight: 720 !important;
+  letter-spacing: -0.055em !important;
+  line-height: .92 !important;
+  background:
+    linear-gradient(
+      105deg,
+      #a77a0d 0%,
+      #f6dd7c 18%,
+      #fff5bf 32%,
+      #d1a734 48%,
+      #8f6c11 64%,
+      #f3dc83 82%,
+      #b78618 100%
+    );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow:
+    0 0 18px rgba(215,179,90,.28),
+    0 0 48px rgba(215,179,90,.18),
+    0 12px 36px rgba(0,0,0,.55);
+  animation: goldShimmer 7.5s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+.hero p {
+  color: rgba(248,241,223,.78);
+  text-shadow: 0 0 18px rgba(0,0,0,.48);
+}
+
+.seamless-mark {
+  position: relative;
+  min-height: 560px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 6px;
+  overflow: visible;
+}
+
+.logo-aura {
+  position: absolute;
+  inset: 2% 0 18%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(215,179,90,.22), transparent 34%),
+    radial-gradient(circle at 50% 48%, rgba(255,255,255,.07), transparent 42%);
+  filter: blur(10px);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.seamless-logo {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: min(620px, 96%);
+  transform: translateX(-50%);
+  opacity: .96;
+  mix-blend-mode: screen;
+  filter:
+    drop-shadow(0 34px 80px rgba(0,0,0,.62))
+    drop-shadow(0 0 34px rgba(215,179,90,.24));
+  pointer-events: none;
+}
+
+.floating-stats {
+  position: relative;
+  z-index: 2;
+  width: min(610px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: auto;
+}
+
+.floating-stats .stat {
+  background: rgba(0,0,0,.34);
+  border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(10px);
+}
+
+.floating-stats .stat strong {
+  color: #f4dc84;
+  text-shadow:
+    0 0 16px rgba(215,179,90,.4),
+    0 0 34px rgba(215,179,90,.18);
+}
+
+.logo-card,
+.logo-stage,
+.brand-oracle,
+.oracle-panel {
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  .seamless-mark {
+    min-height: 500px;
+  }
+
+  .seamless-logo {
+    width: min(520px, 96%);
+  }
+
+  .floating-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FIX DESCENDER CLIPPING — Begins g cut off */
+h1 {
+  line-height: 1.04 !important;
+  padding-bottom: 0.08em !important;
+  overflow: visible !important;
+}
+
+.hero-copy,
+.hero > div:first-child {
+  overflow: visible !important;
+}
+
+@media (max-width: 980px) {
+  h1 {
+    line-height: 1.06 !important;
+    padding-bottom: 0.1em !important;
+  }
+}
+
+/* LOWER RIGHT-SIDE STAT BOXES SO THEY STOP COVERING THE BOTTOM LOGO ORNAMENT */
+.hero-visual .stats,
+.hero-visual .metric-row,
+.hero-visual .metrics,
+.hero-visual .stat-grid,
+.hero-visual .cards,
+.hero-panel .stats,
+.hero-panel .metric-row,
+.hero-panel .metrics,
+.hero-panel .stat-grid,
+.hero-panel .cards,
+.right-panel .stats,
+.right-panel .metric-row,
+.right-panel .metrics,
+.right-panel .stat-grid,
+.right-panel .cards {
+  transform: translateY(64px) !important;
+}
+
+/* Give the logo / wordmark more breathing room above the boxes */
+.hero-visual img,
+.hero-panel img,
+.right-panel img,
+.hero-visual .wordmark,
+.hero-panel .wordmark,
+.right-panel .wordmark {
+  margin-bottom: 28px !important;
+}
+
+/* If the card wrapper clips the moved boxes, allow overflow */
+.hero-visual,
+.hero-panel,
+.right-panel {
+  overflow: visible !important;
+  padding-bottom: 72px !important;
+}
+
+/* MOVE THE BOTTOM LOGO ORNAMENT (line + mini graph) UP CLOSER TO GARNETTWORK */
+.hero-visual .logo-ornament,
+.hero-panel .logo-ornament,
+.right-panel .logo-ornament,
+.hero-visual .wordmark-ornament,
+.hero-panel .wordmark-ornament,
+.right-panel .wordmark-ornament,
+.hero-visual .logo-line,
+.hero-panel .logo-line,
+.right-panel .logo-line {
+  position: relative !important;
+  top: -24px !important;
+  margin-top: 0 !important;
+}
+
+/* tighten spacing between wordmark and ornament */
+.hero-visual .logo-wordmark,
+.hero-panel .logo-wordmark,
+.right-panel .logo-wordmark,
+.hero-visual .wordmark,
+.hero-panel .wordmark,
+.right-panel .wordmark {
+  margin-bottom: 6px !important;
+}
+
+
+/* FIX HERO LOGO HIERARCHY — logo is sacred, stats move left */
+.floating-stats {
+  display: none !important;
+}
+
+.seamless-mark {
+  min-height: 560px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.seamless-logo {
+  top: 50% !important;
+  left: 50% !important;
+  width: min(620px, 94%) !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: .96 !important;
+  mix-blend-mode: screen !important;
+  filter:
+    drop-shadow(0 34px 85px rgba(0,0,0,.62))
+    drop-shadow(0 0 28px rgba(215,179,90,.22)) !important;
+}
+
+.logo-aura {
+  inset: 4% 0 4% !important;
+  opacity: .72 !important;
+}
+
+.proof-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.proof-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(215,179,90,.22);
+  background: rgba(0,0,0,.22);
+  border-radius: 999px;
+  padding: 9px 13px;
+  color: rgba(248,241,223,.72);
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+
+.proof-row strong {
+  color: #f4dc84;
+  font-size: 15px;
+  text-shadow:
+    0 0 14px rgba(215,179,90,.34),
+    0 0 28px rgba(215,179,90,.14);
+}
+
+/* FINAL FABLE 5 HEADLINE POLISH — champagne gold, cleaner glow */
+h1 {
+  font-weight: 690 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 1.04 !important;
+  padding-bottom: .08em !important;
+  background:
+    linear-gradient(
+      112deg,
+      #f7e7a6 0%,
+      #e0b84a 18%,
+      #fff6c8 34%,
+      #f1d47a 50%,
+      #b9891c 66%,
+      #fff1b4 82%,
+      #d2a43a 100%
+    ) !important;
+  background-size: 240% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow:
+    0 0 10px rgba(215,179,90,.28),
+    0 0 24px rgba(215,179,90,.16),
+    0 12px 32px rgba(0,0,0,.62) !important;
+  animation: refinedGoldShimmer 8s ease-in-out infinite !important;
+}
+
+/* Slightly brighten the right logo without making it look fake */
+.seamless-logo {
+  opacity: 1 !important;
+  filter:
+    drop-shadow(0 34px 85px rgba(0,0,0,.62))
+    drop-shadow(0 0 34px rgba(215,179,90,.24))
+    saturate(1.08)
+    brightness(1.06) !important;
+}
+
+/* Make bottom proof chips cleaner and less distracting */
+.proof-row span {
+  background: rgba(0,0,0,.18) !important;
+  border-color: rgba(215,179,90,.24) !important;
+}
+
+.proof-row strong {
+  color: #f6df8c !important;
+}
+
+/* =========================
+   FINAL SECTION POLISH
+   ========================= */
+
+:root{
+  --gw-white-strong:#f6f1e8;
+  --gw-white-soft:rgba(246,241,232,.96);
+  --gw-gold-1:#fff3bd;
+  --gw-gold-2:#f0cf69;
+  --gw-gold-3:#c9961f;
+  --gw-gold-4:#ffefad;
+}
+
+/* sections below hero */
+main section:not(:first-child),
+section.problem,
+section.verdict,
+section.beta,
+section.controlled-beta {
+  text-align: left;
+}
+
+/* small section pills like THE PROBLEM / THE VERDICT LAYER / CONTROLLED BETA */
+main section:not(:first-child) .kicker,
+main section:not(:first-child) .eyebrow,
+main section:not(:first-child) .section-kicker,
+main section:not(:first-child) .section-pill,
+main section:not(:first-child) .pill,
+main section:not(:first-child) .tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 18px !important;
+  border-color: rgba(215,179,90,.40) !important;
+  color: #f2d77b !important;
+  background: rgba(215,179,90,.10) !important;
+  box-shadow: inset 0 0 0 1px rgba(215,179,90,.08), 0 10px 28px rgba(0,0,0,.22) !important;
+}
+
+/* big headings under those pills */
+main section:not(:first-child) h2,
+main section:not(:first-child) .section-title,
+main section:not(:first-child) .headline-xl,
+main section:not(:first-child) .headline-lg {
+  font-size: clamp(44px, 5.2vw, 76px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.055em !important;
+  font-weight: 760 !important;
+  padding-bottom: .08em !important;
+  margin: 0 0 18px 0 !important;
+
+  background:
+    linear-gradient(
+      110deg,
+      var(--gw-gold-1) 0%,
+      var(--gw-gold-2) 18%,
+      var(--gw-gold-4) 36%,
+      var(--gw-gold-3) 56%,
+      var(--gw-gold-1) 78%,
+      var(--gw-gold-2) 100%
+    ) !important;
+  background-size: 240% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+
+  text-shadow:
+    0 0 10px rgba(215,179,90,.20),
+    0 0 24px rgba(215,179,90,.12),
+    0 10px 28px rgba(0,0,0,.45) !important;
+
+  animation: gwSectionShimmer 8s ease-in-out infinite !important;
+}
+
+/* section support copy should be white, not gray */
+main section:not(:first-child) > p,
+main section:not(:first-child) .lede,
+main section:not(:first-child) .intro,
+main section:not(:first-child) .section-copy,
+main section:not(:first-child) .muted,
+main section:not(:first-child) .subcopy,
+main section:not(:first-child) li {
+  color: var(--gw-white-soft) !important;
+}
+
+/* cards inside those sections */
+main section:not(:first-child) .card,
+main section:not(:first-child) .feature-card,
+main section:not(:first-child) .verdict-card,
+main section:not(:first-child) .beta-card {
+  border-color: rgba(255,255,255,.10) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.025)) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,.26) !important;
+}
+
+/* card titles brighter */
+main section:not(:first-child) .card h3,
+main section:not(:first-child) .feature-card h3,
+main section:not(:first-child) .verdict-card h3,
+main section:not(:first-child) .beta-card h3 {
+  color: var(--gw-white-strong) !important;
+}
+
+/* card body text white */
+main section:not(:first-child) .card p,
+main section:not(:first-child) .feature-card p,
+main section:not(:first-child) .verdict-card p,
+main section:not(:first-child) .beta-card p,
+main section:not(:first-child) .card li {
+  color: var(--gw-white-soft) !important;
+}
+
+/* PASS / FAIL / REFUSE make stronger */
+main section:not(:first-child) .pass,
+main section:not(:first-child) .pass h3 {
+  color: #57e39a !important;
+}
+main section:not(:first-child) .fail,
+main section:not(:first-child) .fail h3 {
+  color: #ffd45d !important;
+}
+main section:not(:first-child) .refuse,
+main section:not(:first-child) .refuse h3 {
+  color: #ff6f6f !important;
+}
+
+/* controlled beta section headline spacing */
+main section:not(:first-child) .grid,
+main section:not(:first-child) .card-grid {
+  margin-top: 26px !important;
+}
+
+/* shimmer animation */
+@keyframes gwSectionShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* =========================
+   HERO METRIC PILL COLORS
+   ========================= */
+
+.gw-chip-green,
+.gw-chip-green * {
+  color: #4be28a !important;
+}
+
+.gw-chip-yellow,
+.gw-chip-yellow * {
+  color: #ffd65a !important;
+}
+
+.gw-chip-red,
+.gw-chip-red * {
+  color: #ff6b6b !important;
+}
+
+.gw-chip-green {
+  border-color: rgba(75,226,138,.42) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(75,226,138,.12),
+    0 0 18px rgba(75,226,138,.10) !important;
+}
+
+.gw-chip-yellow {
+  border-color: rgba(255,214,90,.42) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,214,90,.12),
+    0 0 18px rgba(255,214,90,.10) !important;
+}
+
+.gw-chip-red {
+  border-color: rgba(255,107,107,.42) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,107,107,.12),
+    0 0 18px rgba(255,107,107,.10) !important;
+}
+
+/* FINAL FIX — explicit metric colors, no inherited all-red bug */
+.proof-row > span {
+  color: rgba(248,241,223,.72) !important;
+}
+
+.proof-row > span strong {
+  font-size: 15px !important;
+  margin-right: 5px !important;
+}
+
+.proof-row > .metric-green,
+.proof-row > .metric-green * {
+  color: #4be28a !important;
+  border-color: rgba(75,226,138,.42) !important;
+  text-shadow: 0 0 14px rgba(75,226,138,.28) !important;
+}
+
+.proof-row > .metric-yellow,
+.proof-row > .metric-yellow * {
+  color: #ffd65a !important;
+  border-color: rgba(255,214,90,.42) !important;
+  text-shadow: 0 0 14px rgba(255,214,90,.28) !important;
+}
+
+.proof-row > .metric-red,
+.proof-row > .metric-red * {
+  color: #ff6b6b !important;
+  border-color: rgba(255,107,107,.42) !important;
+  text-shadow: 0 0 14px rgba(255,107,107,.25) !important;
+}
+
+.proof-row > .metric-green {
+  box-shadow: inset 0 0 0 1px rgba(75,226,138,.10), 0 0 18px rgba(75,226,138,.10) !important;
+}
+
+.proof-row > .metric-yellow {
+  box-shadow: inset 0 0 0 1px rgba(255,214,90,.10), 0 0 18px rgba(255,214,90,.10) !important;
+}
+
+.proof-row > .metric-red {
+  box-shadow: inset 0 0 0 1px rgba(255,107,107,.10), 0 0 18px rgba(255,107,107,.10) !important;
+}
+
+/* FINAL COPY HIERARCHY POLISH
+   Feature cards = gold titles + white body.
+   Verdict colors stay reserved for PASS / FAIL / REFUSE only.
+*/
+
+/* Main section body copy: white, not gray */
+.section > p,
+.receipt > p,
+.receipt-head p,
+.card p,
+.field strong,
+.step p {
+  color: rgba(248,241,223,.92) !important;
+}
+
+/* Problem cards: gold titles */
+.grid .card h3 {
+  color: #f3d875 !important;
+  text-shadow:
+    0 0 12px rgba(215,179,90,.24),
+    0 0 28px rgba(215,179,90,.10) !important;
+}
+
+/* Problem card body copy: clean white */
+.grid .card p {
+  color: rgba(248,241,223,.92) !important;
+}
+
+/* Do NOT let problem cards inherit verdict colors */
+.grid .card:not(.verdict) h3 {
+  color: #f3d875 !important;
+}
+
+/* Verdict layer stays color coded only here */
+.verdict.pass b,
+.verdict.pass h3,
+.verdict.pass {
+  color: #4be28a !important;
+}
+
+.verdict.fail b,
+.verdict.fail h3,
+.verdict.fail {
+  color: #ffd65a !important;
+}
+
+.verdict.refuse b,
+.verdict.refuse h3,
+.verdict.refuse {
+  color: #ff6b6b !important;
+}
+
+/* But verdict descriptions stay white for readability */
+.verdict p {
+  color: rgba(248,241,223,.92) !important;
+}
+
+/* Controlled beta body copy white */
+.receipt-shell p,
+.receipt p {
+  color: rgba(248,241,223,.92) !important;
+}
+
+/* Controlled beta headline remains gold/shimmer via existing h2 rules */
+.receipt-shell h2,
+.receipt h2 {
+  color: transparent !important;
+}
+
+/* Clean footer/readability */
+.footer,
+.footer span {
+  color: rgba(248,241,223,.78) !important;
+}
+
+/* =========================================================
+   FINAL HERO PRECISION ALIGNMENT
+   Goal:
+   - supporting copy true white
+   - right logo bigger
+   - logo top point aligns with Proof Before Price pill
+   - logo bottom graph line aligns with proof chips
+   ========================================================= */
+
+/* 1) Force hero supporting paragraph true white */
+.hero p,
+.hero-copy p,
+.hero > div:first-child p,
+.hero section p,
+main .hero p,
+body .hero p {
+  color: rgba(255,255,255,.94) !important;
+  opacity: 1 !important;
+  text-shadow:
+    0 2px 14px rgba(0,0,0,.55),
+    0 0 10px rgba(255,255,255,.04) !important;
+}
+
+/* Specifically protect this exact hero copy from gray rules */
+.hero p:contains("GarnettWork verifies") {
+  color: #ffffff !important;
+}
+
+/* 2) Make right-side logo act like a full hero illustration */
+.hero {
+  align-items: center !important;
+}
+
+.seamless-mark {
+  position: relative !important;
+  min-height: 660px !important;
+  height: 660px !important;
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Bigger logo, stretched vertically through the hero zone.
+   This is the main alignment rule. */
+.seamless-logo {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: min(900px, 128%) !important;
+  max-width: none !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 1 !important;
+  mix-blend-mode: screen !important;
+  filter:
+    drop-shadow(0 38px 92px rgba(0,0,0,.68))
+    drop-shadow(0 0 40px rgba(215,179,90,.30))
+    saturate(1.12)
+    brightness(1.08) !important;
+}
+
+/* Glow behind larger logo */
+.logo-aura {
+  position: absolute !important;
+  inset: -10% -16% -10% -16% !important;
+  opacity: .86 !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(215,179,90,.26), transparent 36%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.08), transparent 50%) !important;
+  filter: blur(14px) !important;
+}
+
+/* 3) Keep proof chips visually strong and aligned */
+.proof-row {
+  margin-top: 24px !important;
+  align-items: center !important;
+}
+
+.proof-row span {
+  color: rgba(255,255,255,.92) !important;
+  opacity: 1 !important;
+}
+
+/* Metric chip colors */
+.proof-row .metric-green,
+.proof-row .metric-green * {
+  color: #4be28a !important;
+}
+
+.proof-row .metric-yellow,
+.proof-row .metric-yellow * {
+  color: #ffd65a !important;
+}
+
+.proof-row .metric-red,
+.proof-row .metric-red * {
+  color: #ff6b6b !important;
+}
+
+/* Make the hero copy block breathe with the larger logo */
+.hero > div:first-child {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Hide any old right-side stat boxes */
+.floating-stats,
+.logo-card .stats,
+.brand-oracle .stats,
+.oracle-panel .stats {
+  display: none !important;
+}
+
+/* Mobile safety */
+@media (max-width: 980px) {
+  .seamless-mark {
+    height: 520px !important;
+    min-height: 520px !important;
+  }
+
+  .seamless-logo {
+    width: min(640px, 118%) !important;
+    top: 50% !important;
+  }
+}
+
+/* FINAL MICRO ALIGNMENT — drop right logo 1/8 inch */
+.seamless-logo {
+  top: calc(50% + 12px) !important;
+}
+
+.logo-aura {
+  transform: translateY(12px) !important;
+}
+
+/* SUPPORTED LANES SECTION */
+.supported-lanes p {
+  color: rgba(255,255,255,.94) !important;
+  max-width: 880px;
+}
+
+.lane-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.lane-chip {
+  border: 1px solid rgba(215,179,90,.22);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(215,179,90,.10), transparent 40%),
+    rgba(0,0,0,.24);
+  border-radius: 18px;
+  padding: 16px;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 14px 36px rgba(0,0,0,.22);
+}
+
+.lane-chip span {
+  color: #f6df8c;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.18;
+  text-shadow:
+    0 0 12px rgba(215,179,90,.22),
+    0 0 24px rgba(215,179,90,.10);
+}
+
+.lane-chip small {
+  color: rgba(255,255,255,.70);
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+@media (max-width: 980px) {
+  .lane-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lane-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* FORCE TEASER SECTION — sits between hero and supported lanes */
+.teaser-section {
+  padding-top: 42px !important;
+  padding-bottom: 42px !important;
+}
+
+.teaser-section .teaser-lede {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  max-width: 920px !important;
+  font-size: clamp(18px, 1.55vw, 24px) !important;
+  line-height: 1.45 !important;
+}
+
+.teaser-section h2 {
+  font-size: clamp(54px, 6.4vw, 104px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.06em !important;
+  margin: 18px 0 22px !important;
+  background: linear-gradient(112deg,#fff3bd,#d7b35a,#fff6c8,#c89525,#fff1b4) !important;
+  background-size: 240% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  text-shadow:
+    0 0 12px rgba(215,179,90,.28),
+    0 0 32px rgba(215,179,90,.16),
+    0 14px 34px rgba(0,0,0,.62) !important;
+}
+
+.teaser-panel {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-top: 30px !important;
+}
+
+.teaser-card-mini {
+  border: 1px solid rgba(215,179,90,.22) !important;
+  border-radius: 24px !important;
+  padding: 22px !important;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(215,179,90,.12), transparent 40%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.022)) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.28) !important;
+}
+
+.teaser-card-mini span {
+  color: #111 !important;
+  background: linear-gradient(135deg,#fff3bd,#d7b35a) !important;
+  border-radius: 999px !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  font-weight: 950 !important;
+}
+
+.teaser-card-mini h3 {
+  color: #f6df8c !important;
+  font-size: 24px !important;
+  margin: 18px 0 10px !important;
+  text-shadow: 0 0 18px rgba(215,179,90,.16) !important;
+}
+
+.teaser-card-mini p {
+  color: #ffffff !important;
+  opacity: .94 !important;
+}
+
+.teaser-verdict-row {
+  display: flex !important;
+  gap: 12px !important;
+  margin-top: 24px !important;
+  flex-wrap: wrap !important;
+}
+
+.teaser-verdict-row strong {
+  border-radius: 999px !important;
+  padding: 10px 16px !important;
+  background: rgba(0,0,0,.28) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  letter-spacing: .08em !important;
+}
+
+.teaser-verdict-row .mini-pass {
+  color: #4be28a !important;
+  border-color: rgba(75,226,138,.42) !important;
+}
+
+.teaser-verdict-row .mini-fail {
+  color: #ffd65a !important;
+  border-color: rgba(255,214,90,.42) !important;
+}
+
+.teaser-verdict-row .mini-refuse {
+  color: #ff6b6b !important;
+  border-color: rgba(255,107,107,.42) !important;
+}
+
+.teaser-actions {
+  margin-top: 26px !important;
+}
+
+@media (max-width: 900px) {
+  .teaser-panel {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* FINAL PUBLIC-SAFE LANE LABELS */
+.lane-chip small {
+  color: rgba(255,255,255,.66) !important;
+  font-size: 11px !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
