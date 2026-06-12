@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-06-12T17:53:09.790Z",
+  "mode": "read_only_sentinel_v0",
+  "queue_path": "data/outcome_queues/strong_decision_linked_outcome_queue_2026-06-12T12-40-57-489Z.json",
+  "no_db_writes": true,
+  "no_outcome_insert": true,
+  "no_shadow_update": true,
+  "rows_found": 13,
+  "due_rows": 13,
+  "checks": [
+    {
+      "item_id": "188432490272",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Disc PS5 825GB White Console Gaming System CFI-1015A",
+        "itemWebUrl": "https://www.ebay.com/itm/188432490272",
+        "itemEndDate": null,
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "observedPrice": 379.99,
+        "price": {
+          "value": "379.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ACTIVE_OBSERVATION",
+      "recommended_next_action": "ACTIVE_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "168332037372",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Disc Edition PS5 825GB Console Gaming System Only CFI-1115A",
+        "itemWebUrl": "https://www.ebay.com/itm/168332037372",
+        "itemEndDate": "2026-04-26T03:32:45.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 299.99,
+        "price": {
+          "value": "299.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "126901311274",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 PS5 Disc Edition | Console Only *No Controller or Cables*",
+        "itemWebUrl": "https://www.ebay.com/itm/126901311274",
+        "itemEndDate": null,
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 275,
+        "price": {
+          "value": "275.00",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ACTIVE_OBSERVATION",
+      "recommended_next_action": "ACTIVE_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "178043489420",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 White Gaming Console Disc Edition 667GBNO NO CONTROLLERS",
+        "itemWebUrl": "https://www.ebay.com/itm/178043489420",
+        "itemEndDate": "2026-05-12T21:21:17.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 328.5,
+        "price": {
+          "value": "328.50",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "397858375493",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "USED PS5 Disk Edition 825tb console w/ cables and stand NO CONTROLLER",
+        "itemWebUrl": "https://www.ebay.com/itm/397858375493",
+        "itemEndDate": "2026-05-27T18:01:55.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 315,
+        "price": {
+          "value": "315.00",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "257428757320",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Disc Edition Console w Cables Model CFI-1115A - NO Controller",
+        "itemWebUrl": "https://www.ebay.com/itm/257428757320",
+        "itemEndDate": "2026-05-03T18:11:45.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "observedPrice": 299.99,
+        "price": {
+          "value": "299.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "168006236644",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Digital Edition PS5 825GB Console CFI-1115B No Controller ",
+        "itemWebUrl": "https://www.ebay.com/itm/168006236644",
+        "itemEndDate": "2026-05-22T18:49:01.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 329.87,
+        "price": {
+          "value": "329.87",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "267640391551",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 PS5 CFI-1115A Blu-Ray Disc Edition Video Game Console",
+        "itemWebUrl": "https://www.ebay.com/itm/267640391551",
+        "itemEndDate": "2026-05-22T17:36:09.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "observedPrice": 339.99,
+        "price": {
+          "value": "339.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "377136774403",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "•Read First•SONY PS5 PLAYSTATION 5 SYSTEM DISC CFI-1215A",
+        "itemWebUrl": "https://www.ebay.com/itm/377136774403",
+        "itemEndDate": "2026-04-29T00:13:51.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "observedPrice": 329.99,
+        "price": {
+          "value": "329.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "227295125367",
+      "lane": "switch_oled",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Nintendo Switch OLED HEG-001 Handheld Video Game Console (PD7016176)",
+        "itemWebUrl": "https://www.ebay.com/itm/227295125367",
+        "itemEndDate": null,
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 189.99,
+        "price": {
+          "value": "189.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ACTIVE_OBSERVATION",
+      "recommended_next_action": "ACTIVE_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "136201588966",
+      "lane": "switch_oled",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Nintendo - Switch OLED Handheld Console - 64GB Model: HEG-001 Tablet ONLY",
+        "itemWebUrl": "https://www.ebay.com/itm/136201588966",
+        "itemEndDate": null,
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "observedPrice": 169.99,
+        "price": {
+          "value": "169.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ACTIVE_OBSERVATION",
+      "recommended_next_action": "ACTIVE_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "147046656561",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Disc Edition 825GB Home Console with Stand - White",
+        "itemWebUrl": "https://www.ebay.com/itm/147046656561",
+        "itemEndDate": "2026-05-04T21:27:28.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 374.99,
+        "price": {
+          "value": "374.99",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    },
+    {
+      "item_id": "318183723738",
+      "lane": "ps5_disc",
+      "queue_end_time": null,
+      "ebay_status": 200,
+      "ebay_ok": true,
+      "ebay_observation": {
+        "title": "Sony PlayStation 5 Disc Edition PS5 825GB White Console Gaming System CFI-1215A",
+        "itemWebUrl": "https://www.ebay.com/itm/318183723738",
+        "itemEndDate": "2026-04-21T22:06:39.000Z",
+        "buyingOptions": [
+          "FIXED_PRICE",
+          "BEST_OFFER"
+        ],
+        "observedPrice": 320,
+        "price": {
+          "value": "320.00",
+          "currency": "USD"
+        },
+        "currentBidPrice": null,
+        "bidCount": null,
+        "uniqueBidderCount": null,
+        "condition": "Used"
+      },
+      "tracking_status": 200,
+      "tracking_rows": 1,
+      "verification_status": 200,
+      "verification_rows": 0,
+      "observation_class": "ENDED_OBSERVATION",
+      "recommended_next_action": "ENDED_OBSERVATION_PREVIEW"
+    }
+  ]
+}

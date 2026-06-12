@@ -21,6 +21,9 @@ const QUEUE_PATH =
   process.env.OUTCOME_ACCEL_QUEUE_PATH ||
   'data/outcome_accel_queue_xbox_manual_approved_latest.json';
 
+const CHECK_ALL =
+  process.env.OUTCOME_SENTINEL_CHECK_ALL === '1';
+
 const EBAY_CLIENT_ID =
   process.env.EBAY_CLIENT_ID ||
   process.env.EBAY_APP_ID ||
@@ -62,9 +65,8 @@ function walkRows(x, out = []) {
 
   if (x && typeof x === 'object') {
     const itemId = x.item_id || x.itemId || x.legacyItemId;
-    const endTime = x.end_time || x.endTime || x.itemEndDate || x.listing_end_time;
 
-    if (itemId && endTime) out.push(x);
+    if (itemId) out.push(x);
 
     for (const v of Object.values(x)) walkRows(v, out);
   }
@@ -152,12 +154,14 @@ async function sbase(pathname) {
   }
 
   const rows = [...deduped.values()];
-  const dueRows = rows.filter(row => {
-    const end = getEndTime(row);
-    if (!end) return false;
-    const t = new Date(end);
-    return Number.isFinite(t.getTime()) && t <= now;
-  });
+  const dueRows = CHECK_ALL
+    ? rows
+    : rows.filter(row => {
+      const end = getEndTime(row);
+      if (!end) return false;
+      const t = new Date(end);
+      return Number.isFinite(t.getTime()) && t <= now;
+    });
 
   const token = await getEbayToken();
   const checks = [];
@@ -196,12 +200,22 @@ async function sbase(pathname) {
       tracking_rows: Array.isArray(tracking.data) ? tracking.data.length : null,
       verification_status: verifications.status,
       verification_rows: Array.isArray(verifications.data) ? verifications.data.length : null,
+      observation_class:
+        !detail.ok
+          ? 'EBAY_UNAVAILABLE'
+          : d.itemEndDate
+            ? 'ENDED_OBSERVATION'
+            : 'ACTIVE_OBSERVATION',
       recommended_next_action:
         !Array.isArray(tracking.data) || tracking.data.length === 0
           ? 'SKIP_UNTRACKED'
-          : detail.ok && Array.isArray(verifications.data) && verifications.data.length === 0
-            ? 'PREVIEW_VERIFICATION_INSERT'
-            : 'NO_WRITE'
+          : !detail.ok
+            ? 'NO_WRITE'
+            : Array.isArray(verifications.data) && verifications.data.length > 0
+              ? 'NO_WRITE_ALREADY_VERIFIED'
+              : d.itemEndDate
+                ? 'ENDED_OBSERVATION_PREVIEW'
+                : 'ACTIVE_OBSERVATION_PREVIEW'
     });
   }
 
