@@ -178,7 +178,8 @@ const sources = [
   loadCleanRows("lane11-steamdeck-oled-512gb-", "steam_deck_oled_512gb"),
   loadCleanRows("lane12-steamdeck-oled-1tb-", "steam_deck_oled_1tb"),
   loadCleanRows("lane13-ipad-air-5th-64gb-wifi-", "ipad_air_5th_gen_64gb_wifi"),
-  loadCleanRows("ps5_slim_disc_1tb_candidates_", "ps5_slim_disc_1tb")
+  loadCleanRows("ps5_slim_disc_1tb_candidates_", "ps5_slim_disc_1tb"),
+  loadCleanRows("lane15-switch2-console-", "nintendo_switch_2_console")
 ];
 
 const rows = sources

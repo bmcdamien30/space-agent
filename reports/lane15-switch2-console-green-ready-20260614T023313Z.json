@@ -1,0 +1,107 @@
+{
+  "lane": "nintendo_switch_2_console",
+  "status": "GREEN_READY_CANDIDATE",
+  "queue_path": "data/queues/clean_decision_queue_2026-06-14T02-30-29-171Z.json",
+  "scout_path": "data/scout/lane15-switch2-console-2026-06-14T02-30-29-001Z.json",
+  "scout_counts": {
+    "clean_candidate": 66,
+    "caution_candidate": 4,
+    "reject_candidate": 30
+  },
+  "queue_rows_for_lane": 61,
+  "leak_count": 0,
+  "leaks": [],
+  "note": "Lane-specific audit only. Global queue has unrelated existing risk hits in other lanes and should be cleaned separately.",
+  "sample": [
+    {
+      "title": "Nintendo Switch 2 Portable Game Console",
+      "total_price": 359.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/206344707932?_skw=Nintendo+Switch+2+Console&hash=item300b1a5f5c:g:GDMAAeSwSRNqLbdV"
+    },
+    {
+      "title": "Nintendo Switch 2 Console Gaming System BEE‑001 Black",
+      "total_price": 399.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/117247384117?_skw=Nintendo+Switch+2+Console&hash=item1b4c7d1a35:g:P9AAAeSw9mVqLdUP"
+    },
+    {
+      "title": "CLEAN SCREEN Nintendo Switch 2 Console System Tablet + Joy Cons OEM AUTHENTIC",
+      "total_price": 399.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/127908891985?_skw=Nintendo+Switch+2+Console&hash=item1dc7f6cd51:g:eNEAAeSwqfVqJaYz"
+    },
+    {
+      "title": "Nintendo Switch 2 Console System",
+      "total_price": 399.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/406749578243?_skw=Nintendo+Switch+2+Console&hash=item5eb42a0403:g:JDAAAeSw5WJprpOa"
+    },
+    {
+      "title": "Nintendo Switch 2 Console Gaming System BEE‑001 Black",
+      "total_price": 399.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/287384797639?_skw=Nintendo+Switch+2+Console&hash=item42e97801c7:g:mVYAAeSwJGtqKIXv"
+    },
+    {
+      "title": "Nintendo Switch 2 Console Gaming System BEE‑001 Black",
+      "total_price": 401.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/137325243610?_skw=Nintendo+Switch+2+Console&hash=item1ff938ecda:g:nZoAAeSwoslqDMDi"
+    },
+    {
+      "title": "Brand New Nintendo Switch 2 Video Game Console BEE‑001 Black w/Wrist Straps",
+      "total_price": 409.71,
+      "condition": "New",
+      "url": "https://www.ebay.com/itm/287378189770?_skw=Nintendo+Switch+2+Console&hash=item42e9132dca:g:L1MAAeSwvIhqJC12&amdata=enc%3AAQALAAABAACCtXRWQnOEpyOqnQQ8KGaVOFnMk%2FV7ClYkOHexoFjfP2i6B4vUY85l6bZapq3I02dHKwkenF2djAEuXS0mhQzliSo3fp46QSzj4N6NKku5CQ0jsEeQLjfGXQhbwb2de0zq4b1yyOWUDoQj79toi%2FGTsqgZrbGhgq3YIfTAduz2HnKS26YPLcHkRyugA9t5Yko2nZJGSsLdP%2BTMqG32CCLooIpkoel5rX6LdPEFUzPk0mObG6zmReZdRQ%2B0p51fku1B3XwEc10wg85OLD5%2B%2BITCVVQWr5OAia9Zfn5Nlbgr8n%2FKtaCOcD0ww2780cSC8ATKxdpwmFs8oWJ2N7ymYUk%3D"
+    },
+    {
+      "title": "Nintendo Switch 2 Console Gaming System BEE‑001 Black",
+      "total_price": 409.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/287393250503?_skw=Nintendo+Switch+2+Console&hash=item42e9f8fcc7:g:TeAAAeSwkEFqLf4h"
+    },
+    {
+      "title": "(RI2) Nintendo Switch 2 Black Handheld System Console",
+      "total_price": 409.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/366455368752?_skw=Nintendo+Switch+2+Console&hash=item5552712c30:g:gaoAAeSwnyZqIYo1"
+    },
+    {
+      "title": "NINTENDO SWITCH 2 Game Console",
+      "total_price": 419,
+      "condition": "Open box",
+      "url": "https://www.ebay.com/itm/206198341750?_skw=Nintendo+Switch+2+Console&hash=item3002610076:g:u~cAAeSwAxBp1stg"
+    },
+    {
+      "title": "Nintendo Switch 2 32GB Black Console System Bundle w/ Dock, Joy-Cons, HDMI",
+      "total_price": 419.95,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/198414085560?_skw=Nintendo+Switch+2+Console&hash=item2e3266adb8:g:f0gAAeSwJSBqKG-k"
+    },
+    {
+      "title": "Nintendo Switch 2 Console Gaming System BEE‑001 Black",
+      "total_price": 419.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/257563709650?_skw=Nintendo+Switch+2+Console&hash=item3bf7fe50d2:g:XnsAAeSwmWhqLZku"
+    },
+    {
+      "title": "Nintendo Switch 2 Handheld Console BEE-001 Black 2025 256GB with DOCK and Case",
+      "total_price": 419.99,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/406964252395?_skw=Nintendo+Switch+2+Console&hash=item5ec0f5aeeb:g:tWMAAeSwYLJqHGFt"
+    },
+    {
+      "title": "Nintendo Switch 2 Black Handheld Console Bundle w/ Dock, Joy-Cons, Power",
+      "total_price": 420,
+      "condition": "Open box",
+      "url": "https://www.ebay.com/itm/287362252342?_skw=Nintendo+Switch+2+Console&hash=item42e81ffe36:g:H0EAAeSwtJZqGkJA"
+    },
+    {
+      "title": "Nintendo Switch 2 System 256GB Video Game Gaming Console Joy-Cons Box Packaging",
+      "total_price": 420,
+      "condition": "Used",
+      "url": "https://www.ebay.com/itm/800082860738?_skw=Nintendo+Switch+2+Console&hash=itemba48a79ac2:g:4c4AAeSwZeRqF9f9"
+    }
+  ]
+}
