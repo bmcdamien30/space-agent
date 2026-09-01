@@ -1,0 +1,3153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>GarnettWork - Controlled Beta Teaser</title>
+  <link rel="stylesheet" href="styles.css"/>
+
+  <style id="gw-cinematic-scroll-v1">
+    :root{
+      --gw-gold:#e8c34e;
+      --gw-gold-hot:#f6d86f;
+      --gw-black:#070705;
+      --gw-paper:#efe8d4;
+      --gw-paper-ink:#18150d;
+    }
+
+    body{background:var(--gw-black);}
+
+    .gw-cinematic-shell{
+      position:relative;
+      height:230vh;
+      background:
+        radial-gradient(circle at 22% 12%,rgba(232,195,78,.10),transparent 28%),
+        linear-gradient(180deg,#070705 0%,#090907 72%,#080806 100%);
+      border-bottom:1px solid rgba(232,195,78,.14);
+    }
+
+    .gw-cinematic-sticky{
+      position:sticky;
+      top:0;
+      min-height:100vh;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(360px,.72fr);
+      gap:clamp(30px,5vw,78px);
+      align-items:center;
+      padding:clamp(34px,6vw,80px) clamp(22px,5vw,76px);
+      isolation:isolate;
+    }
+
+    .gw-cinematic-sticky::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-3;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px),
+        linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px);
+      background-size:34px 34px;
+      mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.8) 75%,transparent 100%);
+    }
+
+    .gw-cinematic-sticky::after{
+      content:"GARNETTWORK";
+      position:absolute;
+      left:-2vw;
+      bottom:-8vh;
+      z-index:-2;
+      font-size:clamp(8rem,21vw,19rem);
+      font-weight:950;
+      letter-spacing:-.085em;
+      color:rgba(255,255,255,.017);
+      white-space:nowrap;
+      pointer-events:none;
+      user-select:none;
+      transform:translate3d(calc(var(--gw-progress,0) * -4vw),0,0);
+    }
+
+    .gw-hero-left{
+      position:relative;
+      z-index:3;
+      transform:
+        translate3d(0,calc(var(--gw-progress,0) * -34px),0)
+        scale(calc(1 - var(--gw-progress,0) * .035));
+      transform-origin:left center;
+    }
+
+    .gw-eyebrow{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:24px;
+      color:rgba(255,255,255,.42);
+      font-size:.76rem;
+      font-weight:900;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:calc(1 - var(--gw-progress,0) * 1.7);
+    }
+
+    .gw-eyebrow::before{
+      content:"";
+      width:44px;
+      height:2px;
+      background:var(--gw-gold);
+      box-shadow:0 0 18px rgba(232,195,78,.45);
+    }
+
+    .gw-hero-title{
+      margin:0;
+      max-width:980px;
+      font-size:clamp(4.5rem,9.2vw,9.4rem);
+      line-height:.84;
+      letter-spacing:-.055em;
+      font-weight:950;
+      text-transform:uppercase;
+      text-wrap:balance;
+    }
+
+    .gw-hero-title .gw-white,
+    .gw-hero-title .gw-gold{
+      display:block;
+      will-change:transform,opacity,filter;
+    }
+
+    .gw-hero-title .gw-white{
+      color:#fff;
+      transform:translate3d(calc(var(--gw-progress,0) * -4vw),0,0);
+      opacity:calc(1 - var(--gw-progress,0) * .55);
+      filter:blur(calc(var(--gw-progress,0) * 1.2px));
+      text-shadow:
+        0 0 20px rgba(255,255,255,.08),
+        0 6px 24px rgba(0,0,0,.38);
+    }
+
+    .gw-hero-title .gw-gold{
+      color:var(--gw-gold-hot);
+      text-shadow:
+        0 0 34px rgba(232,195,78,.18),
+        0 8px 28px rgba(0,0,0,.34);
+      transform:
+        translate3d(calc(var(--gw-progress,0) * 1.1vw),calc(var(--gw-progress,0) * -3px),0)
+        scale(calc(1 + var(--gw-progress,0) * .035));
+      transform-origin:left center;
+    }
+
+    .gw-hero-lead{
+      max-width:680px;
+      margin:30px 0 0;
+      color:#f7f2e3;
+      font-size:clamp(1.15rem,2vw,1.55rem);
+      line-height:1.25;
+      font-weight:760;
+      letter-spacing:-.02em;
+      opacity:calc(1 - var(--gw-progress,0) * 1.25);
+      transform:translateY(calc(var(--gw-progress,0) * -16px));
+    }
+
+    .gw-hero-sub{
+      max-width:680px;
+      margin:10px 0 28px;
+      color:rgba(255,255,255,.56);
+      font-size:1rem;
+      line-height:1.55;
+      opacity:calc(1 - var(--gw-progress,0) * 1.55);
+      transform:translateY(calc(var(--gw-progress,0) * -13px));
+    }
+
+    .gw-hero-emblem{
+      margin:24px 0 20px;
+      opacity:calc(1 - var(--gw-progress,0) * 1.15);
+      transform:translateY(calc(var(--gw-progress,0) * -10px));
+    }
+
+    .gw-hero-emblem img{
+      display:block;
+      width:clamp(120px,14vw,178px);
+      height:auto;
+      object-fit:contain;
+      filter:
+        drop-shadow(0 0 20px rgba(232,195,78,.18))
+        drop-shadow(0 10px 30px rgba(0,0,0,.32));
+    }
+
+    .gw-beta-kicker{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+      font-size:.92rem;
+      font-weight:900;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .gw-beta-kicker .gw-beta-brand{
+      color:#ffffff;
+      opacity:.9;
+    }
+
+    .gw-beta-kicker .gw-beta-dot{
+      color:rgba(232,195,78,.68);
+    }
+
+    .gw-beta-kicker .gw-beta-state{
+      color:var(--gw-gold-hot);
+    }
+
+    .gw-nav-truth{
+      color:#ffffff !important;
+      opacity:.9;
+    }
+
+    .gw-nav-truth .gw-truth-gold{
+      color:var(--gw-gold-hot) !important;
+      text-shadow:0 0 18px rgba(232,195,78,.12);
+    }
+
+    @media(max-width:760px){
+      .gw-hero-emblem{
+        margin:18px 0 16px;
+      }
+
+      .gw-hero-emblem img{
+        width:120px;
+      }
+
+      .gw-beta-kicker{
+        font-size:.78rem;
+        letter-spacing:.13em;
+      }
+    }
+
+    .gw-check-deck{
+      max-width:760px;
+      border-top:1px solid rgba(232,195,78,.34);
+      border-bottom:1px solid rgba(232,195,78,.16);
+      padding:17px 0 17px;
+      opacity:calc(1 - var(--gw-progress,0) * 1.75);
+      transform:translateY(calc(var(--gw-progress,0) * -18px));
+    }
+
+    .gw-check-label{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:10px;
+      color:rgba(255,255,255,.38);
+      font-size:.71rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-weight:850;
+    }
+
+    .gw-check-label strong{color:var(--gw-gold);}
+
+    .gw-check-bar{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      background:#11110e;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 24px 70px rgba(0,0,0,.32);
+    }
+
+    .gw-check-bar input{
+      width:100%;
+      min-width:0;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:#fff;
+      padding:19px 20px;
+      font:inherit;
+    }
+
+    .gw-check-bar input::placeholder{color:rgba(255,255,255,.28)}
+
+    .gw-check-bar button{
+      border:0;
+      padding:0 24px;
+      background:var(--gw-gold-hot);
+      color:#171205;
+      cursor:pointer;
+      font:inherit;
+      font-weight:950;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+
+    .gw-alt-path{
+      display:inline-block;
+      margin-top:12px;
+      color:rgba(255,255,255,.40);
+      text-decoration:none;
+      font-size:.85rem;
+    }
+
+    .gw-doctrine-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 18px;
+      margin-top:25px;
+      color:rgba(255,255,255,.40);
+      font-size:.72rem;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-weight:800;
+      opacity:calc(1 - var(--gw-progress,0) * 1.4);
+    }
+
+    .gw-doctrine-row strong{color:var(--gw-gold)}
+
+    .gw-scroll-cue{
+      position:absolute;
+      left:clamp(22px,5vw,76px);
+      bottom:24px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:rgba(255,255,255,.32);
+      font-size:.67rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:800;
+      opacity:calc(1 - var(--gw-progress,0) * 2.4);
+    }
+
+    .gw-scroll-cue::before{
+      content:"";
+      width:1px;
+      height:34px;
+      background:linear-gradient(to bottom,var(--gw-gold),transparent);
+      animation:gwCue 1.6s ease-in-out infinite;
+    }
+
+    .gw-printer-stage{
+      position:relative;
+      z-index:4;
+      width:min(100%,510px);
+      justify-self:center;
+      perspective:1200px;
+      opacity:clamp(.2,calc(.22 + var(--gw-progress,0) * 1.7),1);
+      transform:
+        translate3d(
+          calc((1 - var(--gw-progress,0)) * 4vw),
+          calc((1 - var(--gw-progress,0)) * 44px),
+          0
+        )
+        scale(calc(.92 + var(--gw-progress,0) * .08));
+    }
+
+    .gw-printer-glow{
+      position:absolute;
+      inset:10% -10% -10%;
+      z-index:-1;
+      background:radial-gradient(circle,rgba(232,195,78,.14),transparent 58%);
+      filter:blur(24px);
+      opacity:var(--gw-progress,0);
+    }
+
+    .gw-printer{
+      position:relative;
+      width:100%;
+      padding-top:28px;
+    }
+
+    .gw-printer-housing{
+      position:absolute;
+      left:3%;
+      right:3%;
+      top:0;
+      height:84px;
+      z-index:3;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px 18px 8px 8px;
+      background:linear-gradient(180deg,#1c1c18,#0b0b09);
+      box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.055);
+    }
+
+    .gw-printer-housing::before{
+      content:"TRUTH ENGINE";
+      position:absolute;
+      left:18px;
+      top:16px;
+      color:rgba(255,255,255,.34);
+      font-size:.65rem;
+      letter-spacing:.17em;
+      font-weight:900;
+    }
+
+    .gw-printer-housing::after{
+      content:"";
+      position:absolute;
+      left:8%;
+      right:8%;
+      bottom:14px;
+      height:8px;
+      border-radius:999px;
+      background:#020202;
+      box-shadow:inset 0 1px 2px rgba(255,255,255,.06),0 0 0 1px rgba(232,195,78,.12);
+    }
+
+    .gw-status-light{
+      position:absolute;
+      right:20px;
+      top:17px;
+      z-index:4;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      color:var(--gw-gold);
+      font-size:.61rem;
+      font-weight:900;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+    }
+
+    .gw-status-light::before{
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--gw-gold);
+      box-shadow:0 0 12px rgba(232,195,78,.8);
+      animation:gwPulse 1.8s ease-in-out infinite;
+    }
+
+    .gw-paper{
+      position:relative;
+      z-index:2;
+      width:83%;
+      margin:39px auto 0;
+      min-height:555px;
+      padding:28px 26px 35px;
+      color:var(--gw-paper-ink);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0,0,0,.016) 0px,
+          rgba(0,0,0,.016) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        var(--gw-paper);
+      box-shadow:0 30px 70px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.05);
+      clip-path:inset(0 0 calc((1 - var(--gw-progress,0)) * 78%) 0);
+      transform:
+        translateY(calc((1 - var(--gw-progress,0)) * -94px))
+        rotateX(calc((1 - var(--gw-progress,0)) * -5deg));
+      transform-origin:50% 0%;
+    }
+
+    .gw-paper::before,
+    .gw-paper::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      height:12px;
+      background:
+        linear-gradient(135deg,transparent 7px,var(--gw-paper) 0) 0 0/14px 14px repeat-x,
+        linear-gradient(225deg,transparent 7px,var(--gw-paper) 0) 7px 0/14px 14px repeat-x;
+    }
+
+    .gw-paper::before{top:-10px;transform:rotate(180deg)}
+    .gw-paper::after{bottom:-10px}
+
+    .gw-paper-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding-bottom:16px;
+      border-bottom:2px solid rgba(24,21,13,.72);
+    }
+
+    .gw-paper-brand{
+      font-size:.76rem;
+      font-weight:950;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .gw-paper-brand b{
+      display:block;
+      margin-top:2px;
+      font-size:1.18rem;
+      letter-spacing:.03em;
+    }
+
+    .gw-receipt-no{
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.63rem;
+      opacity:.56;
+      text-align:right;
+    }
+
+    .gw-paper-tagline{
+      margin:15px 0 18px;
+      font-size:.74rem;
+      font-weight:850;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .gw-paper-row{
+      display:grid;
+      grid-template-columns:1fr 1.25fr;
+      gap:14px;
+      padding:12px 0;
+      border-bottom:1px dashed rgba(24,21,13,.29);
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      opacity:clamp(0,calc((var(--gw-progress,0) - var(--row-start)) * 7),1);
+      transform:translateY(
+        calc((1 - clamp(0,calc((var(--gw-progress,0) - var(--row-start)) * 7),1)) * -8px)
+      );
+    }
+
+    .gw-paper-row:nth-of-type(1){--row-start:.18}
+    .gw-paper-row:nth-of-type(2){--row-start:.26}
+    .gw-paper-row:nth-of-type(3){--row-start:.34}
+    .gw-paper-row:nth-of-type(4){--row-start:.42}
+    .gw-paper-row:nth-of-type(5){--row-start:.50}
+
+    .gw-paper-row span{
+      font-size:.67rem;
+      font-weight:850;
+      opacity:.60;
+      text-transform:uppercase;
+    }
+
+    .gw-paper-row strong{
+      text-align:right;
+      font-size:.75rem;
+    }
+
+    .gw-paper-verdict{
+      margin-top:20px;
+      padding:17px 0 10px;
+      text-align:center;
+      border-top:3px double rgba(24,21,13,.72);
+      border-bottom:3px double rgba(24,21,13,.72);
+      opacity:clamp(0,calc((var(--gw-progress,0) - .58) * 6),1);
+      transform:
+        scale(calc(1.10 - clamp(0,calc((var(--gw-progress,0) - .58) * 6),1) * .10))
+        rotate(calc((1 - clamp(0,calc((var(--gw-progress,0) - .58) * 6),1)) * -2deg));
+    }
+
+    .gw-paper-verdict small{
+      display:block;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.61rem;
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      opacity:.55;
+    }
+
+    .gw-paper-verdict strong{
+      display:block;
+      margin-top:6px;
+      font-size:1.35rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .gw-barcode{
+      height:34px;
+      margin:17px auto 0;
+      width:72%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #18150d 0 2px,
+          transparent 2px 4px,
+          #18150d 4px 5px,
+          transparent 5px 8px
+        );
+      opacity:clamp(0,calc((var(--gw-progress,0) - .66) * 5),.78);
+    }
+
+    .gw-paper-foot{
+      margin-top:17px;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.63rem;
+      line-height:1.45;
+      opacity:clamp(0,calc((var(--gw-progress,0) - .70) * 5),.56);
+      text-align:center;
+    }
+
+    .gw-scroll-message{
+      position:absolute;
+      left:50%;
+      bottom:8vh;
+      z-index:7;
+      width:min(92vw,900px);
+      transform:translateX(-50%) translateY(
+        calc((1 - clamp(0,calc((var(--gw-progress,0) - .68) * 4),1)) * 28px)
+      );
+      text-align:center;
+      pointer-events:none;
+      opacity:clamp(0,calc((var(--gw-progress,0) - .68) * 4),1);
+    }
+
+    .gw-scroll-message strong{
+      display:block;
+      color:#fff;
+      font-size:clamp(1.25rem,2.6vw,2.25rem);
+      line-height:1.08;
+      letter-spacing:-.035em;
+    }
+
+    .gw-scroll-message span{
+      display:block;
+      margin-top:8px;
+      color:var(--gw-gold-hot);
+      font-size:.78rem;
+      font-weight:900;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    @keyframes gwPulse{
+      0%,100%{opacity:.35}
+      50%{opacity:1}
+    }
+
+    @keyframes gwCue{
+      0%,100%{transform:scaleY(.55);opacity:.35}
+      50%{transform:scaleY(1);opacity:1}
+    }
+
+    @media(max-width:940px){
+      .gw-cinematic-shell{height:250vh}
+      .gw-cinematic-sticky{
+        grid-template-columns:1fr;
+        align-content:start;
+        gap:22px;
+        padding-top:88px;
+        overflow:auto;
+      }
+      .gw-hero-title{font-size:clamp(4rem,15vw,7.2rem)}
+      .gw-printer-stage{
+        width:min(100%,460px);
+        margin:12px auto 0;
+      }
+      .gw-scroll-cue{display:none}
+      .gw-scroll-message{
+        position:relative;
+        left:auto;
+        bottom:auto;
+        transform:none;
+        margin:28px auto 0;
+        opacity:1;
+      }
+    }
+
+    @media(max-width:580px){
+      .gw-check-bar{grid-template-columns:1fr}
+      .gw-check-bar button{
+        min-height:54px;
+        border-top:1px solid rgba(0,0,0,.12);
+      }
+      .gw-paper{
+        width:88%;
+        padding-left:19px;
+        padding-right:19px;
+      }
+      .gw-cinematic-sticky{
+        padding-left:18px;
+        padding-right:18px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .gw-cinematic-shell{height:auto}
+      .gw-cinematic-sticky{position:relative}
+      .gw-hero-left,
+      .gw-hero-title .gw-white,
+      .gw-hero-title .gw-gold,
+      .gw-hero-lead,
+      .gw-hero-sub,
+      .gw-check-deck,
+      .gw-printer-stage,
+      .gw-paper,
+      .gw-paper-row,
+      .gw-paper-verdict,
+      .gw-scroll-message{
+        transform:none!important;
+        opacity:1!important;
+        filter:none!important;
+        clip-path:none!important;
+      }
+      .gw-status-light::before,
+      .gw-scroll-cue::before{
+        animation:none!important;
+      }
+    }
+  </style>
+
+  <style id="gw-cinematic-scroll-v1-handoff-fix">
+    /* Cleaner cinematic handoff into Section 2 */
+    .gw-cinematic-shell{
+      height:215vh;
+    }
+
+    .gw-cinematic-sticky{
+      padding-bottom:clamp(70px,9vh,110px);
+    }
+
+    .gw-printer-stage{
+      transform:
+        translate3d(
+          calc((1 - var(--gw-progress,0)) * 3vw),
+          calc((1 - var(--gw-progress,0)) * 32px),
+          0
+        )
+        scale(calc(.94 + var(--gw-progress,0) * .06));
+    }
+
+    .gw-scroll-message{
+      left:auto;
+      right:clamp(22px,5vw,76px);
+      bottom:clamp(26px,4vh,48px);
+      width:min(44vw,650px);
+      transform:translateY(
+        calc((1 - clamp(0,calc((var(--gw-progress,0) - .70) * 4),1)) * 24px)
+      );
+      text-align:right;
+      overflow:visible;
+    }
+
+    .gw-scroll-message strong{
+      font-size:clamp(1.1rem,2vw,1.8rem);
+      line-height:1.04;
+      text-wrap:balance;
+    }
+
+    .gw-scroll-message span{
+      max-width:600px;
+      margin-left:auto;
+      text-wrap:balance;
+    }
+
+    .gw-cinematic-shell + .section{
+      position:relative;
+      z-index:8;
+      margin-top:0;
+      background:#080806;
+      border-top:1px solid rgba(232,195,78,.18);
+      box-shadow:0 -28px 70px rgba(0,0,0,.38);
+    }
+
+    .gw-cinematic-shell + .section::before{
+      content:"";
+      display:block;
+      height:1px;
+      width:min(92%,1180px);
+      margin:0 auto 34px;
+      background:linear-gradient(90deg,transparent,rgba(232,195,78,.45),transparent);
+    }
+
+    @media(max-width:940px){
+      .gw-cinematic-shell{
+        height:auto;
+      }
+
+      .gw-cinematic-sticky{
+        position:relative;
+        overflow:visible;
+        padding-bottom:54px;
+      }
+
+      .gw-scroll-message{
+        position:relative;
+        right:auto;
+        bottom:auto;
+        width:100%;
+        margin:34px auto 0;
+        text-align:left;
+        transform:none;
+        opacity:1;
+      }
+
+      .gw-scroll-message span{
+        margin-left:0;
+      }
+    }
+  </style>
+
+
+  <style id="gw-section2-truth-layer-styles">
+    .gw-truth-layer{
+      position:relative;
+      overflow:hidden;
+      padding:clamp(82px,10vw,150px) clamp(22px,5vw,76px);
+      background:
+        radial-gradient(circle at 78% 40%,rgba(232,195,78,.09),transparent 30%),
+        #080806;
+      border-bottom:1px solid rgba(232,195,78,.14);
+    }
+
+    .gw-truth-layer::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px),
+        linear-gradient(rgba(255,255,255,.010) 1px,transparent 1px);
+      background-size:34px 34px;
+      opacity:.55;
+    }
+
+    .gw-truth-layer-inner{
+      position:relative;
+      z-index:2;
+      width:min(100%,1280px);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:minmax(0,.9fr) minmax(420px,1.1fr);
+      gap:clamp(44px,7vw,100px);
+      align-items:center;
+    }
+
+    .gw-truth-layer-copy{
+      opacity:0;
+      transform:translateY(28px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+
+    .gw-truth-layer.is-visible .gw-truth-layer-copy{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .gw-section-number{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:22px;
+      color:#e8c34e;
+      font-size:.74rem;
+      font-weight:900;
+      letter-spacing:.17em;
+      text-transform:uppercase;
+    }
+
+    .gw-section-number::before{
+      content:"";
+      width:40px;
+      height:2px;
+      background:#e8c34e;
+      box-shadow:0 0 16px rgba(232,195,78,.40);
+    }
+
+    .gw-truth-layer h2{
+      margin:0;
+      max-width:720px;
+      color:#fff;
+      font-size:clamp(3.4rem,7vw,7rem);
+      line-height:.88;
+      letter-spacing:-.07em;
+      font-weight:950;
+      text-transform:uppercase;
+    }
+
+    .gw-truth-layer h2 .gw-gold-word{
+      display:block;
+      color:#f6d86f;
+    }
+
+    .gw-truth-layer-copy > p{
+      max-width:660px;
+      margin:26px 0 0;
+      color:rgba(255,255,255,.58);
+      font-size:clamp(1rem,1.65vw,1.18rem);
+      line-height:1.62;
+    }
+
+    .gw-truth-layer-copy > p strong{
+      color:#fff;
+      font-weight:800;
+    }
+
+    .gw-truth-stack{
+      position:relative;
+      padding:14px 0;
+    }
+
+    .gw-truth-stack::before{
+      content:"";
+      position:absolute;
+      left:32px;
+      top:24px;
+      bottom:24px;
+      width:1px;
+      background:linear-gradient(to bottom,rgba(232,195,78,.7),rgba(232,195,78,.10));
+    }
+
+    .gw-signal{
+      position:relative;
+      display:grid;
+      grid-template-columns:68px minmax(0,1fr) auto;
+      gap:18px;
+      align-items:center;
+      padding:22px 22px 22px 0;
+      margin:0 0 12px;
+      background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+      border-top:1px solid rgba(255,255,255,.07);
+      border-bottom:1px solid rgba(255,255,255,.07);
+      opacity:0;
+      transform:translateX(30px);
+      transition:
+        opacity .55s ease,
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        border-color .3s ease,
+        background .3s ease;
+    }
+
+    .gw-truth-layer.is-visible .gw-signal:nth-child(1){transition-delay:.08s}
+    .gw-truth-layer.is-visible .gw-signal:nth-child(2){transition-delay:.18s}
+    .gw-truth-layer.is-visible .gw-signal:nth-child(3){transition-delay:.28s}
+    .gw-truth-layer.is-visible .gw-signal:nth-child(4){transition-delay:.38s}
+
+    .gw-truth-layer.is-visible .gw-signal{
+      opacity:1;
+      transform:translateX(0);
+    }
+
+    .gw-signal:hover{
+      border-color:rgba(232,195,78,.28);
+      background:linear-gradient(90deg,rgba(232,195,78,.08),rgba(255,255,255,.018));
+    }
+
+    .gw-signal-index{
+      position:relative;
+      z-index:2;
+      width:64px;
+      height:64px;
+      display:grid;
+      place-items:center;
+      background:#0b0b09;
+      border:1px solid rgba(232,195,78,.30);
+      color:#e8c34e;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.76rem;
+      font-weight:900;
+      letter-spacing:.08em;
+      box-shadow:0 0 0 7px #080806;
+    }
+
+    .gw-signal-copy span{
+      display:block;
+      color:rgba(255,255,255,.38);
+      font-size:.68rem;
+      font-weight:850;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    .gw-signal-copy strong{
+      display:block;
+      margin-top:4px;
+      color:#fff;
+      font-size:clamp(1rem,1.6vw,1.22rem);
+      line-height:1.2;
+    }
+
+    .gw-signal-value{
+      min-width:150px;
+      text-align:right;
+    }
+
+    .gw-signal-value b{
+      display:block;
+      color:#f6d86f;
+      font-size:clamp(1.15rem,2vw,1.7rem);
+      line-height:1;
+      letter-spacing:-.03em;
+    }
+
+    .gw-signal-value small{
+      display:block;
+      margin-top:5px;
+      color:rgba(255,255,255,.34);
+      font-size:.65rem;
+      font-weight:800;
+      letter-spacing:.09em;
+      text-transform:uppercase;
+    }
+
+    .gw-signal.gw-final-signal{
+      margin-top:24px;
+      border:1px solid rgba(232,195,78,.38);
+      background:
+        linear-gradient(90deg,rgba(232,195,78,.12),rgba(232,195,78,.025));
+    }
+
+    .gw-final-signal .gw-signal-value b{
+      font-size:clamp(1.4rem,2.4vw,2rem);
+    }
+
+    .gw-truth-note{
+      margin-top:24px;
+      padding-left:20px;
+      border-left:2px solid #e8c34e;
+      color:rgba(255,255,255,.48);
+      font-size:.88rem;
+      line-height:1.55;
+    }
+
+    .gw-truth-note strong{
+      color:#f6d86f;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    @media(max-width:940px){
+      .gw-truth-layer-inner{
+        grid-template-columns:1fr;
+      }
+
+      .gw-truth-layer h2{
+        font-size:clamp(3.4rem,12vw,6rem);
+      }
+    }
+
+    @media(max-width:620px){
+      .gw-signal{
+        grid-template-columns:54px minmax(0,1fr);
+      }
+
+      .gw-signal-index{
+        width:50px;
+        height:50px;
+      }
+
+      .gw-truth-stack::before{
+        left:25px;
+      }
+
+      .gw-signal-value{
+        grid-column:2;
+        text-align:left;
+        min-width:0;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      .gw-truth-layer-copy,
+      .gw-signal{
+        opacity:1!important;
+        transform:none!important;
+        transition:none!important;
+      }
+    }
+  </style>
+
+
+  <style id="gw-cinematic-nav-styles">
+    .gw-cinematic-nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:24px;
+      min-height:70px;
+      padding:14px clamp(18px,4vw,58px);
+      background:
+        linear-gradient(180deg,rgba(7,7,5,.96),rgba(7,7,5,.80));
+      border-bottom:1px solid rgba(232,195,78,.14);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:0 10px 32px rgba(0,0,0,.22);
+    }
+
+    .gw-brand-lockup{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:max-content;
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .gw-brand-mark{
+      width:34px;
+      height:34px;
+      object-fit:contain;
+      filter:drop-shadow(0 0 12px rgba(232,195,78,.15));
+    }
+
+    .gw-brand-wordmark{
+      color:#fff;
+      font-size:.92rem;
+      font-weight:950;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .gw-brand-wordmark::after{
+      content:"";
+      display:block;
+      width:34px;
+      height:2px;
+      margin-top:5px;
+      background:#e8c34e;
+      box-shadow:0 0 12px rgba(232,195,78,.42);
+    }
+
+    .gw-nav-center{
+      justify-self:center;
+      color:rgba(255,255,255,.34);
+      font-size:.68rem;
+      font-weight:850;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .gw-nav-links{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .gw-nav-links a{
+      display:inline-flex;
+      align-items:center;
+      min-height:38px;
+      padding:0 12px;
+      border:1px solid transparent;
+      border-radius:999px;
+      color:rgba(255,255,255,.56);
+      text-decoration:none;
+      font-size:.78rem;
+      font-weight:800;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      transition:
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+    }
+
+    .gw-nav-links a:hover{
+      color:#f6d86f;
+      border-color:rgba(232,195,78,.22);
+      background:rgba(232,195,78,.05);
+    }
+
+    .gw-cinematic-nav.is-scrolled{
+      background:rgba(7,7,5,.94);
+      border-bottom-color:rgba(232,195,78,.23);
+    }
+
+    @media(max-width:760px){
+      .gw-cinematic-nav{
+        grid-template-columns:1fr auto;
+        gap:12px;
+        min-height:64px;
+        padding:12px 16px;
+      }
+
+      .gw-nav-center{
+        display:none;
+      }
+
+      .gw-brand-wordmark{
+        font-size:.82rem;
+      }
+
+      .gw-brand-mark{
+        width:30px;
+        height:30px;
+      }
+
+      .gw-nav-links{
+        gap:2px;
+      }
+
+      .gw-nav-links a{
+        min-height:34px;
+        padding:0 9px;
+        font-size:.68rem;
+      }
+    }
+
+    @media(max-width:500px){
+      .gw-nav-links a:first-child{
+        display:none;
+      }
+    }
+  </style>
+
+
+  <style id="gw-brand-and-verify-fix">
+    /* Real GarnettWork mark */
+    .gw-brand-mark-real{
+      width:42px;
+      height:42px;
+      object-fit:contain;
+      border-radius:0;
+      transform:none;
+      filter:
+        contrast(1.06)
+        saturate(1.06)
+        drop-shadow(0 0 12px rgba(232,195,78,.18));
+      mix-blend-mode:normal;
+    }
+
+    .gw-brand-lockup{
+      gap:12px;
+    }
+
+    .gw-brand-wordmark{
+      letter-spacing:.08em;
+      white-space:nowrap;
+    }
+
+    .gw-brand-wordmark .gw-word-garnett{
+      color:#ffffff;
+    }
+
+    .gw-brand-wordmark .gw-word-work{
+      color:#e8c34e;
+    }
+
+    /* Keep the cinematic grid everywhere except directly behind the hero type.
+       This removes the visible vertical seam through VERIFY. */
+    .gw-hero-title{
+      position:relative;
+      z-index:5;
+      isolation:isolate;
+      width:max-content;
+      max-width:100%;
+    }
+
+    .gw-hero-title::before{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      left:-18px;
+      right:-28px;
+      top:-14px;
+      bottom:-16px;
+      background:
+        radial-gradient(circle at 28% 50%,rgba(232,195,78,.045),transparent 48%),
+        #080806;
+      box-shadow:0 0 44px rgba(8,8,6,.76);
+      pointer-events:none;
+    }
+
+    .gw-hero-title .gw-white,
+    .gw-hero-title .gw-gold{
+      position:relative;
+      z-index:1;
+      background:transparent!important;
+      border:0!important;
+      outline:0!important;
+      text-decoration:none!important;
+      box-shadow:none!important;
+      -webkit-text-stroke:0 transparent;
+      text-rendering:geometricPrecision;
+      font-kerning:normal;
+    }
+
+    .gw-hero-title .gw-white{
+      color:#ffffff!important;
+    }
+
+    .gw-hero-title .gw-gold{
+      color:#f6d86f!important;
+      text-shadow:
+        0 0 26px rgba(232,195,78,.12),
+        0 1px 0 rgba(255,255,255,.04);
+    }
+
+    @media(max-width:760px){
+      .gw-brand-mark-real{
+        width:36px;
+        height:36px;
+      }
+
+      .gw-hero-title::before{
+        left:-10px;
+        right:-14px;
+      }
+    }
+  </style>
+
+
+<style id="gw-top-brand-final-v1">
+
+  /* Remove old decorative yellow underline below GarnettWork. */
+  .gw-brand-wordmark::after{
+    content:none !important;
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+    margin:0 !important;
+    background:none !important;
+    box-shadow:none !important;
+  }
+
+  /* Header center doctrine */
+  .gw-nav-center{
+    white-space:nowrap;
+    font-weight:850;
+    letter-spacing:.14em;
+  }
+
+  .gw-nav-truth-white{
+    color:#ffffff;
+  }
+
+  .gw-nav-truth-gold{
+    color:#e8c34e;
+    text-shadow:0 0 16px rgba(232,195,78,.12);
+  }
+
+  /* Controlled Beta kicker */
+  .gw-eyebrow{
+    color:inherit;
+  }
+
+  .gw-beta-white{
+    color:#ffffff;
+  }
+
+  .gw-beta-separator{
+    color:rgba(255,255,255,.38);
+  }
+
+  .gw-beta-gold{
+    color:#e8c34e;
+    text-shadow:0 0 16px rgba(232,195,78,.12);
+  }
+
+  /* Restore strong two-line hero composition. */
+  .gw-hero-title{
+    max-width:none;
+    width:max-content;
+    font-size:clamp(4rem,7.6vw,8rem);
+    line-height:.84;
+    letter-spacing:-.055em;
+    text-wrap:initial;
+  }
+
+  .gw-hero-title .gw-white{
+    white-space:nowrap;
+  }
+
+  .gw-hero-title .gw-gold{
+    white-space:nowrap;
+  }
+
+  @media(max-width:760px){
+    .gw-nav-center{
+      font-size:.62rem;
+      letter-spacing:.09em;
+    }
+
+    .gw-hero-title{
+      width:100%;
+      font-size:clamp(3.2rem,14vw,6rem);
+    }
+
+    .gw-hero-title .gw-white{
+      white-space:normal;
+    }
+  }
+
+</style>
+
+
+
+<style id="gw-hero-unified-v3">
+
+  /* ------------------------------------------------
+     HERO = ONE PERMANENT, VISIBLE COMPOSITION
+     ------------------------------------------------ */
+
+  .gw-hero-left{
+    position:relative !important;
+    z-index:4 !important;
+    width:min(760px,52vw) !important;
+
+    /* Do not fade the main selling message while scrolling. */
+    opacity:1 !important;
+    filter:none !important;
+  }
+
+  .gw-hero-title{
+    position:relative !important;
+    width:100% !important;
+    max-width:760px !important;
+    margin:0 !important;
+
+    font-family:
+      "Arial Narrow",
+      "Avenir Next Condensed",
+      "Helvetica Neue",
+      Arial,
+      sans-serif !important;
+
+    font-size:clamp(4.7rem,7.2vw,8.2rem) !important;
+    font-weight:900 !important;
+    line-height:.82 !important;
+    letter-spacing:-.055em !important;
+    text-transform:uppercase !important;
+
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+  }
+
+  .gw-hero-title .gw-white,
+  .gw-hero-title .gw-gold{
+    position:relative !important;
+    display:block !important;
+    width:max-content !important;
+
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+
+    /* Critical: never allow the words to disappear. */
+    -webkit-text-fill-color:currentColor !important;
+    background-clip:initial !important;
+    -webkit-background-clip:initial !important;
+  }
+
+  .gw-hero-title .gw-white{
+    color:#fffdf7 !important;
+    white-space:nowrap !important;
+
+    text-shadow:
+      0 1px 0 rgba(255,255,255,.12),
+      0 5px 24px rgba(0,0,0,.55),
+      0 0 22px rgba(255,255,255,.07) !important;
+  }
+
+  .gw-hero-title .gw-gold{
+    color:#f1d15e !important;
+    white-space:nowrap !important;
+
+    text-shadow:
+      0 1px 0 rgba(255,244,180,.20),
+      0 5px 24px rgba(0,0,0,.50),
+      0 0 28px rgba(232,195,78,.16) !important;
+  }
+
+  /* ------------------------------------------------
+     SUBTLE SHIMMER — LIGHT ONLY, TEXT STAYS SOLID
+     ------------------------------------------------ */
+
+  .gw-hero-title .gw-white::after,
+  .gw-hero-title .gw-gold::after{
+    content:"" !important;
+    position:absolute !important;
+    inset:0 !important;
+    pointer-events:none !important;
+
+    background:
+      linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255,255,255,.22) 48%,
+        rgba(255,255,255,.08) 53%,
+        transparent 61%,
+        transparent 100%
+      ) !important;
+
+    transform:translateX(-130%) !important;
+    animation:gwCleanShimmer 5.5s ease-in-out infinite !important;
+    mix-blend-mode:screen !important;
+    opacity:1 !important;
+  }
+
+  .gw-hero-title .gw-gold::after{
+    background:
+      linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 39%,
+        rgba(255,248,199,.30) 48%,
+        rgba(255,235,155,.10) 54%,
+        transparent 62%,
+        transparent 100%
+      ) !important;
+    animation-delay:.22s !important;
+  }
+
+  @keyframes gwCleanShimmer{
+    0%,16%{
+      transform:translateX(-130%);
+      opacity:0;
+    }
+    22%{
+      opacity:1;
+    }
+    42%{
+      transform:translateX(130%);
+      opacity:1;
+    }
+    48%,100%{
+      transform:translateX(130%);
+      opacity:0;
+    }
+  }
+
+  /* ------------------------------------------------
+     LOGO BELONGS TO THE TITLE — NOT FLOATING BELOW IT
+     ------------------------------------------------ */
+
+  .gw-hero-emblem{
+    position:relative !important;
+
+    /* centered underneath title block */
+    width:300px !important;
+    height:auto !important;
+    margin:22px 0 8px 205px !important;
+
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+  }
+
+  .gw-hero-emblem img{
+    display:block !important;
+    width:300px !important;
+    height:auto !important;
+    object-fit:contain !important;
+
+    opacity:1 !important;
+    transform:none !important;
+
+    filter:
+      drop-shadow(0 0 16px rgba(232,195,78,.15))
+      drop-shadow(0 16px 34px rgba(0,0,0,.42)) !important;
+  }
+
+  /* The kicker, headline and logo share one left edge/system. */
+  .gw-eyebrow{
+    max-width:760px !important;
+    margin-left:0 !important;
+  }
+
+  /* Keep receipt shifted right as requested. */
+  .gw-receipt-shift-target{
+    transform:translateX(48px) !important;
+  }
+
+  @media(max-width:1100px){
+    .gw-hero-left{
+      width:min(690px,55vw) !important;
+    }
+
+    .gw-hero-title{
+      font-size:clamp(4rem,7vw,6.7rem) !important;
+    }
+
+    .gw-hero-emblem{
+      width:250px !important;
+      margin-left:165px !important;
+    }
+
+    .gw-hero-emblem img{
+      width:250px !important;
+    }
+  }
+
+  @media(max-width:760px){
+    .gw-hero-left{
+      width:100% !important;
+    }
+
+    .gw-hero-title{
+      width:100% !important;
+      font-size:clamp(3.15rem,13vw,5.2rem) !important;
+    }
+
+    .gw-hero-title .gw-white{
+      white-space:normal !important;
+    }
+
+    .gw-hero-emblem{
+      width:190px !important;
+      margin:18px auto 8px !important;
+    }
+
+    .gw-hero-emblem img{
+      width:190px !important;
+    }
+
+    .gw-receipt-shift-target{
+      transform:none !important;
+    }
+  }
+
+</style>
+
+
+<style id="gw-hero-layout-ref-v4">
+
+  /*
+    Restore ONLY the hero headline composition from the
+    earlier version Damian preferred.
+
+    Everything else currently implemented remains intact.
+  */
+
+  .gw-hero-title{
+    margin:0 !important;
+    max-width:980px !important;
+    width:max-content !important;
+
+    font-size:clamp(4.5rem,9.2vw,9.4rem) !important;
+    line-height:.84 !important;
+    letter-spacing:-.055em !important;
+    font-weight:950 !important;
+    text-transform:uppercase !important;
+    text-wrap:balance !important;
+
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+  }
+
+  .gw-hero-title .gw-white,
+  .gw-hero-title .gw-gold{
+    position:relative !important;
+    display:block !important;
+    width:max-content !important;
+
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+
+    /*
+      Keep the newer visibility fix:
+      the words can never disappear during shimmer/scroll.
+    */
+    -webkit-text-fill-color:currentColor !important;
+  }
+
+  /*
+    Exact two-line arrangement:
+        BEFORE YOU BUY,
+        VERIFY.
+  */
+  .gw-hero-title .gw-white{
+    white-space:nowrap !important;
+    color:#ffffff !important;
+  }
+
+  .gw-hero-title .gw-gold{
+    white-space:nowrap !important;
+    color:#f6d86f !important;
+  }
+
+  /*
+    Keep the newer premium depth.
+  */
+  .gw-hero-title .gw-white{
+    text-shadow:
+      0 0 20px rgba(255,255,255,.08),
+      0 6px 24px rgba(0,0,0,.38) !important;
+  }
+
+  .gw-hero-title .gw-gold{
+    text-shadow:
+      0 0 34px rgba(232,195,78,.18),
+      0 8px 28px rgba(0,0,0,.34) !important;
+  }
+
+  @media(max-width:1100px){
+    .gw-hero-title{
+      font-size:clamp(4rem,8vw,7rem) !important;
+    }
+  }
+
+  @media(max-width:760px){
+    .gw-hero-title{
+      width:100% !important;
+      font-size:clamp(3.15rem,13vw,5.2rem) !important;
+    }
+
+    .gw-hero-title .gw-white{
+      white-space:normal !important;
+    }
+  }
+
+</style>
+
+
+<style id="gw-hero-realign-v5">
+
+  /*
+    Exact vertical alignment is calculated by JS:
+    hero headline top = Truth Engine receipt-card top.
+  */
+  .gw-hero-left{
+    transform:translateY(var(--gw-hero-align-y, 0px)) !important;
+  }
+
+  /*
+    Keep headline itself clean and fixed once aligned.
+  */
+  .gw-hero-title{
+    transform:none !important;
+    opacity:1 !important;
+    filter:none !important;
+  }
+
+  /*
+    Logo: move right + double previous 300px size.
+  */
+  .gw-hero-emblem{
+    width:600px !important;
+    max-width:none !important;
+
+    margin-top:24px !important;
+    margin-left:330px !important;
+    margin-bottom:8px !important;
+
+    transform:none !important;
+    opacity:1 !important;
+  }
+
+  .gw-hero-emblem img{
+    display:block !important;
+    width:600px !important;
+    max-width:none !important;
+    height:auto !important;
+    object-fit:contain !important;
+
+    filter:
+      drop-shadow(0 0 20px rgba(232,195,78,.18))
+      drop-shadow(0 18px 38px rgba(0,0,0,.44)) !important;
+  }
+
+  @media(max-width:1100px){
+    .gw-hero-emblem{
+      width:480px !important;
+      margin-left:250px !important;
+    }
+
+    .gw-hero-emblem img{
+      width:480px !important;
+    }
+  }
+
+  @media(max-width:760px){
+    .gw-hero-left{
+      transform:none !important;
+    }
+
+    .gw-hero-emblem{
+      width:260px !important;
+      margin:18px auto 8px !important;
+    }
+
+    .gw-hero-emblem img{
+      width:260px !important;
+    }
+  }
+
+</style>
+
+</head>
+<body>
+  <nav class="nav gw-cinematic-nav">
+    <a class="brand gw-brand-lockup" href="index.html" aria-label="GarnettWork home">
+      <img src="garnettwork-logo-transparent.png" alt="GarnettWork lion and chess emblem" class="gw-brand-mark gw-brand-mark-real"/>
+      <span class="gw-brand-wordmark"><span class="gw-word-garnett">Garnett</span><span class="gw-word-work">Work</span></span>
+    </a>
+
+    <div class="gw-nav-center">
+      <span class="gw-nav-truth-white">Truth Before</span>
+      <span class="gw-nav-truth-gold"> Money Moves.</span>
+    </div>
+
+    <div class="nav-links gw-nav-links">
+      <a href="index.html">Home</a>
+      <a href="beta.html">Receipt Demo</a>
+    </div>
+  </nav>
+
+  <section class="gw-cinematic-shell" id="gw-cinematic-shell">
+    <div class="gw-cinematic-sticky" id="gw-cinematic-sticky">
+      <div class="gw-hero-left">
+        <div class="gw-eyebrow">
+          <span class="gw-beta-white">GarnettWork</span>
+          <span class="gw-beta-separator">·</span>
+          <span class="gw-beta-gold">Controlled Beta</span>
+        </div>
+
+        <h1 class="gw-hero-title">
+          <span class="gw-white">Before You Buy,</span>
+          <span class="gw-gold">Verify.</span>
+        </h1>
+
+        <div class="gw-hero-emblem" aria-hidden="true">
+          <img src="garnettwork-logo-transparent.png" alt=""/>
+        </div>
+
+
+
+        <p class="gw-hero-lead">Is this actually a good deal?</p>
+        <p class="gw-hero-sub">
+          Paste the listing. GarnettWork checks the market, the item, and the evidence before you move money.
+        </p>
+
+        <div class="gw-check-deck">
+          <div class="gw-check-label">
+            <span>Listing intelligence input</span>
+            <strong>01 · Start here</strong>
+          </div>
+
+          <form class="gw-check-bar" id="gw-hero-quick-check">
+            <input
+              id="gw-hero-listing-url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="Paste eBay / Marketplace / Mercari listing URL"
+              aria-label="Paste a listing URL"
+              required
+            />
+            <button type="submit">Verify This Listing</button>
+          </form>
+
+          <a class="gw-alt-path" href="#gw-live-teaser">
+            No link? Enter the item manually ↓
+          </a>
+        </div>
+
+        <div class="gw-doctrine-row">
+          <span><strong>PASS</strong> when evidence supports it</span>
+          <span><strong>FAIL</strong> when the deal breaks</span>
+          <span><strong>REFUSE</strong> when truth is insufficient</span>
+        </div>
+      </div>
+
+      <div class="gw-printer-stage" aria-label="GarnettWork Truth Receipt preview">
+        <div class="gw-printer-glow"></div>
+
+        <div class="gw-printer">
+          <div class="gw-printer-housing">
+            <div class="gw-status-light">Evidence online</div>
+          </div>
+
+          <div class="gw-paper">
+            <div class="gw-paper-top">
+              <div class="gw-paper-brand">
+                GarnettWork
+                <b>Truth Receipt</b>
+              </div>
+              <div class="gw-receipt-no">
+                NOT<br/>
+                ISSUED
+              </div>
+            </div>
+
+            <div class="gw-paper-tagline">Truth Before Money Moves.</div>
+
+            <div class="gw-paper-row"><span>Item</span><strong>Listing identified</strong></div>
+            <div class="gw-paper-row"><span>Asking price</span><strong>Captured</strong></div>
+            <div class="gw-paper-row"><span>Market range</span><strong>Indicative</strong></div>
+            <div class="gw-paper-row"><span>Max safe buy</span><strong>Calculated</strong></div>
+            <div class="gw-paper-row"><span>Evidence</span><strong>Verified / Limited</strong></div>
+
+            <div class="gw-paper-verdict">
+              <small>Final direction</small>
+              <strong>PASS / FAIL / REFUSE</strong>
+            </div>
+
+            <div class="gw-barcode" aria-hidden="true"></div>
+
+            <div class="gw-paper-foot">
+              ASKING PRICE ≠ MARKET TRUTH<br/>
+              GarnettWork · evidence-first purchase intelligence
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gw-scroll-cue">Scroll to reveal the truth receipt</div>
+
+      <div class="gw-scroll-message">
+        <strong>The asking price is not the truth.</strong>
+        <span>GarnettWork checks what the evidence supports.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="gw-truth-layer" id="gw-truth-layer">
+    <div class="gw-truth-layer-inner">
+      <div class="gw-truth-layer-copy">
+        <div class="gw-section-number">02 · Why GarnettWork</div>
+
+        <h2>
+          The Asking Price
+          <span class="gw-gold-word">Isn't The Deal.</span>
+        </h2>
+
+        <p>
+          A listing tells you what the seller <strong>wants</strong>.
+          GarnettWork checks what the market supports, what the evidence proves,
+          and where the price stops making sense before money moves.
+        </p>
+
+        <div class="gw-truth-note">
+          <strong>Example only.</strong>
+          The numbers shown here demonstrate the decision flow — your actual check uses the submitted item and available evidence.
+        </div>
+      </div>
+
+      <div class="gw-truth-stack" aria-label="Example GarnettWork decision stack">
+        <div class="gw-signal">
+          <div class="gw-signal-index">01</div>
+          <div class="gw-signal-copy">
+            <span>Seller signal</span>
+            <strong>Asking Price</strong>
+          </div>
+          <div class="gw-signal-value">
+            <b>$420</b>
+            <small>What they want</small>
+          </div>
+        </div>
+
+        <div class="gw-signal">
+          <div class="gw-signal-index">02</div>
+          <div class="gw-signal-copy">
+            <span>Market signal</span>
+            <strong>Indicative Range</strong>
+          </div>
+          <div class="gw-signal-value">
+            <b>$360–$390</b>
+            <small>What market supports</small>
+          </div>
+        </div>
+
+        <div class="gw-signal">
+          <div class="gw-signal-index">03</div>
+          <div class="gw-signal-copy">
+            <span>Decision boundary</span>
+            <strong>Max Safe Buy</strong>
+          </div>
+          <div class="gw-signal-value">
+            <b>$365</b>
+            <small>Before risk breaks the deal</small>
+          </div>
+        </div>
+
+        <div class="gw-signal gw-final-signal">
+          <div class="gw-signal-index">04</div>
+          <div class="gw-signal-copy">
+            <span>GarnettWork direction</span>
+            <strong>Verdict</strong>
+          </div>
+          <div class="gw-signal-value">
+            <b>FAIL</b>
+            <small>$55 over safe buy</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="receipt">
+      <div class="receipt-head">
+        <div>
+          <div class="kicker">Copy / Paste Intake</div>
+          <h2>Send this format</h2>
+        </div>
+        <span class="badge">30-second start</span>
+      </div>
+
+
+<div class="gw-live-teaser" id="gw-live-teaser">
+  <div class="gw-live-teaser-head">
+    <span>Live GarnettWork Teaser</span>
+    <h3>Enter the item or paste the listing. Know if it’s safe.</h3>
+    <p>Works across current GarnettWork lanes: phones, consoles, handhelds, tablets, laptops, and VR.</p>
+  </div>
+
+  <form id="gw-live-teaser-form" class="gw-live-teaser-form">
+    <label>
+      Optional item notes / title
+      <input id="gw-title" name="title" type="text" placeholder="Only type if you want extra detail, example: PS5 Slim with 2 controllers">
+    </label>
+
+    <label>
+      Optional listing URL
+      <input id="gw-url" name="listing_url" type="url" placeholder="Optional — paste eBay/Facebook/Mercari link if there is one">
+    </label>
+
+    <div class="gw-form-row">
+      <label>
+        <span id="gw-price-label">Customer Asking Price</span>
+        <input id="gw-price" name="price" type="number" min="1" step="0.01" placeholder="420" required>
+      </label>
+
+      <label>
+        Platform
+        <select id="gw-platform" name="platform">
+          <option value="pawn_intake" selected>Pawn / shop intake</option>
+          <option value="walk_in">Walk-In</option>
+          <option value="ebay">eBay</option>
+          <option value="facebook_marketplace">Facebook Marketplace</option>
+          <option value="mercari">Mercari</option>
+          <option value="offerup">OfferUp</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="gw-margin-control">
+      <span id="gw-margin-label">Target Margin: 25%</span>
+      <input id="gw-target-margin" name="target_margin_pct" type="range" min="1" max="100" step="1" value="25">
+    </label>
+
+    <div id="gw-cost-mode-note" class="gw-cost-mode-note">
+      <strong>Included costs:</strong> selling platform fees, payment processing, repair/testing, cleaning/refurb, fraud/return risk, time-to-sell risk, desired target margin.
+      <br>
+      <strong>Excluded costs for walk-in:</strong> inbound shipping excluded; buy-side shipping excluded.
+    </div>
+
+    <label>
+      Condition
+      <select id="gw-condition" name="condition">
+        <option value="">Choose condition</option>
+        <option value="new">New / sealed</option>
+        <option value="open_box">Open box</option>
+        <option value="excellent">Excellent</option>
+        <option value="good" selected>Good / normal wear</option>
+        <option value="fair">Fair / visible wear</option>
+        <option value="poor">Poor / damaged</option>
+        <option value="unknown">Unknown / needs inspection</option>
+      </select>
+    </label>
+
+    <label>
+      Item / GarnettWork lane
+      <select id="gw-lane" name="lane_hint" required>
+        <option value="">Choose the item</option>
+        <option value="iphone_15_pro_128_unlocked">iPhone 15 Pro 128GB Unlocked</option>
+        <option value="iphone_14_pro_128_unlocked">iPhone 14 Pro 128GB Unlocked</option>
+        <option value="samsung_galaxy_s24_ultra_256_unlocked">Samsung Galaxy S24 Ultra 256GB Unlocked</option>
+        <option value="samsung_galaxy_s23_ultra_256_unlocked">Samsung Galaxy S23 Ultra 256GB Unlocked</option>
+        <option value="ps5_disc">PS5 Disc</option>
+        <option value="ps5_slim_disc_1tb">PS5 Slim Disc 1TB</option>
+        <option value="nintendo_switch_2_console">Nintendo Switch 2 Console</option>
+        <option value="switch_oled">Nintendo Switch OLED</option>
+        <option value="xbox_series_x">Xbox Series X</option>
+        <option value="steam_deck_lcd_512gb">Steam Deck LCD 512GB</option>
+        <option value="steam_deck_oled_512gb">Steam Deck OLED 512GB</option>
+        <option value="steam_deck_oled_1tb">Steam Deck OLED 1TB</option>
+        <option value="ipad_air_5th_gen_64gb_wifi">iPad Air 5th Gen 64GB Wi-Fi</option>
+        <option value="macbook_air_m1_8_256">MacBook Air M1 8GB / 256GB</option>
+        <option value="macbook_air_m2_8_256">MacBook Air M2 8GB / 256GB</option>
+        <option value="meta_quest_3">Meta Quest 3</option>
+        <option value="meta_quest_3s">Meta Quest 3S</option>
+      </select>
+    </label>
+
+    <button class="btn primary" type="submit">Run Free Teaser</button>
+  </form>
+
+  <div id="gw-live-teaser-result" class="gw-teaser-result" style="display:none;"></div>
+
+  <div class="gw-full-packet-row">
+    <a id="gw-full-packet-link" class="btn gold" href="#" style="display:none;">Request Full Truth Packet</a>
+  </div>
+</div>
+
+<pre class="code-block">GarnettWork teaser check
+
+Operator name:
+Business / shop:
+Category:
+Item / listing link:
+Buy price:
+Condition notes:
+Accessories included:
+Anything that feels risky:
+Already bought? yes / no:
+Without GarnettWork, what would you do? Buy / Pass / Unsure:</pre>
+
+      <p class="muted">
+        The gut-call field matters. It lets GarnettWork compare the operator's first instinct against the verdict and the later outcome.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid">
+      <div class="card">
+        <h3>PASS</h3>
+        <p>The item appears clean enough to consider, based on the available proof.</p>
+      </div>
+      <div class="card">
+        <h3>FAIL</h3>
+        <p>Evidence is sufficient, but the submitted price or risk makes the deal unattractive.</p>
+      </div>
+      <div class="card">
+        <h3>REFUSE</h3>
+        <p>There is not enough proof to make a responsible call. GarnettWork will say what would change that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <h2>How controlled beta works</h2>
+      <p>
+        Step 1: Send one real item using the format above.
+      </p>
+      <p>
+        Step 2: GarnettWork returns a PASS, FAIL, or REFUSE direction with the top reason and next action.
+      </p>
+      <p>
+        Step 3: Later, the outcome gets logged: bought, passed, sold, still holding, followed, or overrode.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>GarnettWork - PASS / FAIL / REFUSE</span>
+    <span>Payment never changes the truth.</span>
+  </footer>
+
+  <script id="gw-hero-quick-check-script">
+    (function () {
+      function start() {
+        var heroForm = document.getElementById("gw-hero-quick-check");
+        var heroUrl = document.getElementById("gw-hero-listing-url");
+        var liveUrl = document.getElementById("gw-url");
+        var liveSection = document.getElementById("gw-live-teaser");
+        if (!heroForm || !heroUrl || !liveSection) return;
+
+        heroForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var value = String(heroUrl.value || "").trim();
+          if (!value) return heroUrl.focus();
+
+          if (liveUrl) {
+            liveUrl.value = value;
+            liveUrl.dispatchEvent(new Event("input", { bubbles:true }));
+            liveUrl.dispatchEvent(new Event("change", { bubbles:true }));
+          }
+
+          liveSection.scrollIntoView({ behavior:"smooth", block:"start" });
+          setTimeout(function () {
+            var next = document.getElementById("gw-price") || liveUrl;
+            if (next) next.focus({ preventScroll:true });
+          }, 500);
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+
+  <script src="teaser-live.js"></script>
+
+
+
+
+
+<script id="gw-target-margin-gold-math-patch">
+(function gwTargetMarginGoldMathPatch() {
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function money(n) {
+    var value = Number(n);
+    if (!Number.isFinite(value)) value = 0;
+    return "$" + value.toFixed(2);
+  }
+
+  function parseMoney(text) {
+    var match = String(text || "").match(/\$?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/);
+    if (!match) return null;
+    return Number(match[1].replace(/,/g, ""));
+  }
+
+  function currentMargin() {
+    var slider = byId("gw-target-margin");
+    var raw = slider ? Number(slider.value) : 25;
+    if (!Number.isFinite(raw)) return 25;
+    return Math.max(1, Math.min(100, Math.round(raw)));
+  }
+
+  function isWalkInMode() {
+    var platform = byId("gw-platform");
+    var value = platform ? String(platform.value || "").toLowerCase() : "";
+    return value === "pawn_intake" || value === "walk_in";
+  }
+
+  function currentCustomerAsk() {
+    var price = byId("gw-price");
+    var raw = price ? Number(price.value) : NaN;
+    return Number.isFinite(raw) ? raw : null;
+  }
+
+  function syncMarginUi() {
+    var margin = currentMargin();
+
+    var marginLabel = byId("gw-margin-label");
+    if (marginLabel) {
+      marginLabel.textContent = "Target Margin: " + margin + "%";
+    }
+
+    var priceLabel = byId("gw-price-label");
+    if (priceLabel) {
+      priceLabel.textContent = isWalkInMode() ? "Customer Asking Price" : "Buy / asking price";
+    }
+
+    var form = byId("gw-live-teaser-form");
+    if (form) {
+      var hidden = byId("gw-target-margin-hidden");
+      if (!hidden) {
+        hidden = document.createElement("input");
+        hidden.type = "hidden";
+        hidden.id = "gw-target-margin-hidden";
+        hidden.name = "target_margin_pct";
+        form.appendChild(hidden);
+      }
+      hidden.value = String(margin);
+    }
+  }
+
+  function findFairLowFromDom() {
+    var bodyText = document.body ? document.body.innerText : "";
+    var patterns = [
+      /Fair Range\s*\n?\s*\$([0-9,.]+)/i,
+      /Fair market range:\s*\$([0-9,.]+)/i,
+      /Fair Range\s*\$([0-9,.]+)/i
+    ];
+
+    for (var i = 0; i < patterns.length; i++) {
+      var match = bodyText.match(patterns[i]);
+      if (match) {
+        var value = parseMoney(match[1]);
+        if (value) return value;
+      }
+    }
+
+    return null;
+  }
+
+  function calcTargetSafeOffer(fairLow) {
+    var margin = currentMargin();
+    var low = Number(fairLow);
+    if (!Number.isFinite(low) || low <= 0) return null;
+
+    return Math.max(0, low * (1 - margin / 100));
+  }
+
+  function replaceTextNodeLabels(root) {
+    if (!root || !isWalkInMode()) return;
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+
+    while ((node = walker.nextNode())) {
+      nodes.push(node);
+    }
+
+    nodes.forEach(function(n) {
+      n.nodeValue = n.nodeValue
+        .replace(/Max Safe Buy/g, "Max Safe Offer")
+        .replace(/max safe buy/g, "max safe offer")
+        .replace(/Over Safe Buy/g, "Over Safe Offer")
+        .replace(/over safe buy/g, "over safe offer")
+        .replace(/Buy Price/g, "Customer Asking Price")
+        .replace(/Buy price entered/g, "Customer asking price entered")
+        .replace(/buy price/g, "customer asking price");
+    });
+  }
+
+  function updateResultNumbers() {
+    if (!isWalkInMode()) return;
+
+    var fairLow = findFairLowFromDom();
+    var ask = currentCustomerAsk();
+    var safeOffer = calcTargetSafeOffer(fairLow);
+
+    replaceTextNodeLabels(document.body);
+
+    if (!safeOffer || ask == null) return;
+
+    var over = Math.max(0, ask - safeOffer);
+
+    var all = Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, h2, h3, li"));
+    all.forEach(function(el) {
+      var txt = (el.textContent || "").trim();
+
+      if (/^Max Safe Offer$/i.test(txt) && el.nextElementSibling) {
+        el.nextElementSibling.textContent = money(safeOffer);
+      }
+
+      if (/^Over Safe Offer$/i.test(txt) && el.nextElementSibling) {
+        el.nextElementSibling.textContent = money(over);
+      }
+
+      if (/^Customer Asking Price$/i.test(txt) && el.nextElementSibling && /\$/.test(el.nextElementSibling.textContent || "")) {
+        el.nextElementSibling.textContent = money(ask);
+      }
+    });
+
+    replaceInlineMoney("Max safe offer:", safeOffer);
+    replaceInlineMoney("Price at or below max safe offer:", safeOffer);
+    replaceInlineMoney("Recommended customer offer:", safeOffer);
+    replaceInlineMoney("Customer asking price entered:", ask);
+  }
+
+  function replaceInlineMoney(prefix, value) {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    var escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp("(" + escaped + "\\s*)\\$[0-9,.]+", "i");
+
+    while ((node = walker.nextNode())) {
+      if (re.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(re, "$1" + money(value));
+      }
+    }
+  }
+
+  function extractFairLowFromObject(obj) {
+    var found = null;
+
+    function walk(value, key) {
+      if (found != null) return;
+
+      if (typeof value === "number" && /fair.*(low|min)|market.*(low|min)|low/i.test(key || "")) {
+        found = value;
+        return;
+      }
+
+      if (typeof value === "string") {
+        var lowerKey = String(key || "").toLowerCase();
+        if (lowerKey.includes("fair") || lowerKey.includes("range")) {
+          var parsed = parseMoney(value);
+          if (parsed) {
+            found = parsed;
+            return;
+          }
+        }
+      }
+
+      if (Array.isArray(value)) {
+        value.forEach(function(v) { walk(v, key); });
+        return;
+      }
+
+      if (value && typeof value === "object") {
+        Object.keys(value).forEach(function(k) {
+          walk(value[k], k);
+        });
+      }
+    }
+
+    walk(obj, "");
+    return found;
+  }
+
+  function adjustResponseMath(obj) {
+    if (!obj || typeof obj !== "object" || !isWalkInMode()) return obj;
+
+    var fairLow = extractFairLowFromObject(obj);
+    var ask = currentCustomerAsk();
+    var safeOffer = calcTargetSafeOffer(fairLow);
+
+    if (!safeOffer || ask == null) return obj;
+
+    var over = Math.max(0, ask - safeOffer);
+
+    function walkSet(value) {
+      if (!value || typeof value !== "object") return;
+
+      Object.keys(value).forEach(function(k) {
+        var key = k.toLowerCase();
+
+        if (/max.*safe.*buy|max_safe_buy|maxsafebuy|max.*safe.*offer|max_safe_offer|maxsafeoffer/.test(key)) {
+          if (typeof value[k] === "number") value[k] = safeOffer;
+          if (typeof value[k] === "string" && /\$/.test(value[k])) value[k] = money(safeOffer);
+        }
+
+        if (/over.*safe.*buy|over_safe_buy|oversafebuy|over.*safe.*offer|over_safe_offer|oversafeoffer/.test(key)) {
+          if (typeof value[k] === "number") value[k] = over;
+          if (typeof value[k] === "string" && /\$/.test(value[k])) value[k] = money(over);
+        }
+
+        if (key === "target_margin_pct" || key === "targetmarginpct") {
+          value[k] = currentMargin();
+        }
+
+        if (value[k] && typeof value[k] === "object") walkSet(value[k]);
+      });
+    }
+
+    walkSet(obj);
+    obj.target_margin_pct = currentMargin();
+    obj.targetMarginPct = currentMargin();
+    obj.max_safe_offer = safeOffer;
+    obj.maxSafeOffer = safeOffer;
+    obj.over_safe_offer = over;
+    obj.overSafeOffer = over;
+
+    return obj;
+  }
+
+  var originalFetch = window.fetch;
+  if (typeof originalFetch === "function" && !window.__gwTargetMarginGoldMathFetchPatched) {
+    window.__gwTargetMarginGoldMathFetchPatched = true;
+
+    window.fetch = function(input, init) {
+      try {
+        if (init && typeof init.body === "string") {
+          var body = JSON.parse(init.body);
+          body.target_margin_pct = currentMargin();
+          body.targetMarginPct = currentMargin();
+          init = Object.assign({}, init, { body: JSON.stringify(body) });
+        }
+      } catch (e) {}
+
+      return originalFetch.call(this, input, init).then(function(response) {
+        try {
+          var originalJson = response.json.bind(response);
+          response.json = function() {
+            return originalJson().then(function(data) {
+              return adjustResponseMath(data);
+            });
+          };
+        } catch (e) {}
+
+        return response;
+      });
+    };
+  }
+
+  function runAfterResult() {
+    setTimeout(updateResultNumbers, 100);
+    setTimeout(updateResultNumbers, 450);
+    setTimeout(updateResultNumbers, 1000);
+  }
+
+  function start() {
+    var slider = byId("gw-target-margin");
+    var platform = byId("gw-platform");
+    var form = byId("gw-live-teaser-form");
+
+    if (slider) {
+      slider.addEventListener("input", function() {
+        syncMarginUi();
+        updateResultNumbers();
+      });
+      slider.addEventListener("change", function() {
+        syncMarginUi();
+        updateResultNumbers();
+      });
+    }
+
+    if (platform) {
+      platform.addEventListener("change", function() {
+        syncMarginUi();
+        updateResultNumbers();
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function() {
+        syncMarginUi();
+        runAfterResult();
+      }, true);
+    }
+
+    syncMarginUi();
+    updateResultNumbers();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+
+
+<script id="gw-truth-packet-live-rewrite">
+(function gwTruthPacketLiveRewrite() {
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function money(n) {
+    var value = Number(n);
+    if (!Number.isFinite(value)) value = 0;
+    return "$" + value.toFixed(2);
+  }
+
+  function parseMoney(s) {
+    var match = String(s || "").match(/\$?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/);
+    return match ? Number(match[1].replace(/,/g, "")) : null;
+  }
+
+  function currentMargin() {
+    var slider = byId("gw-target-margin");
+    var raw = slider ? Number(slider.value) : 25;
+    if (!Number.isFinite(raw)) return 25;
+    return Math.max(1, Math.min(100, Math.round(raw)));
+  }
+
+  function isWalkInMode() {
+    var platform = byId("gw-platform");
+    var value = platform ? String(platform.value || "").toLowerCase() : "";
+    return value === "pawn_intake" || value === "walk_in";
+  }
+
+  function currentAsk() {
+    var price = byId("gw-price");
+    var raw = price ? Number(price.value) : NaN;
+    return Number.isFinite(raw) ? raw : null;
+  }
+
+  function fairLow() {
+    var text = document.body ? document.body.innerText : "";
+
+    var match =
+      text.match(/Fair Range\s*\n?\s*\$([0-9,.]+)/i) ||
+      text.match(/Fair market range:\s*\$([0-9,.]+)/i);
+
+    if (!match) return null;
+    return parseMoney(match[1]);
+  }
+
+  function safeOffer() {
+    var low = fairLow();
+    if (!Number.isFinite(low) || low <= 0) return null;
+    return low * (1 - currentMargin() / 100);
+  }
+
+  function rewriteTextNodes(root) {
+    if (!root || !isWalkInMode()) return;
+
+    var safe = safeOffer();
+    var ask = currentAsk();
+    if (!Number.isFinite(safe) || !Number.isFinite(ask)) return;
+
+    var over = Math.max(0, ask - safe);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+
+    while ((node = walker.nextNode())) {
+      var s = node.nodeValue;
+      var original = s;
+
+      s = s
+        .replace(/The buy price is above GarnettWork's max safe buy for this lane\./gi,
+          "The customer asking price is above GarnettWork's max safe offer for this lane.")
+        .replace(/Price at or below max safe buy:\s*\$[0-9,.]+/gi,
+          "Price at or below max safe offer: " + money(safe))
+        .replace(/Price at or below max safe offer:\s*\$[0-9,.]+/gi,
+          "Price at or below max safe offer: " + money(safe))
+        .replace(/Max safe buy:\s*\$[0-9,.]+/gi,
+          "Max safe offer: " + money(safe))
+        .replace(/Max safe offer:\s*\$[0-9,.]+/gi,
+          "Max safe offer: " + money(safe))
+        .replace(/Buy price entered:\s*\$[0-9,.]+/gi,
+          "Customer asking price entered: " + money(ask))
+        .replace(/Customer asking price entered:\s*\$[0-9,.]+/gi,
+          "Customer asking price entered: " + money(ask))
+        .replace(/Price stays above max safe buy\./gi,
+          "Price stays above max safe offer.")
+        .replace(/Proof to confirm before buying/gi,
+          "Proof to confirm before offering")
+        .replace(/before buying/gi,
+          "before offering")
+        .replace(/Max Safe Buy/g, "Max Safe Offer")
+        .replace(/max safe buy/gi, "max safe offer")
+        .replace(/Over Safe Buy/g, "Over Safe Offer")
+        .replace(/over safe buy/gi, "over safe offer")
+        .replace(/Buy Price/g, "Customer Asking Price")
+        .replace(/buy price/gi, "customer asking price");
+
+      if (s !== original) node.nodeValue = s;
+    }
+
+    // Handle card rows with label/value split across sibling elements.
+    Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, li")).forEach(function(el) {
+      var txt = String(el.textContent || "").trim();
+
+      if (/^Max Safe Offer$/i.test(txt) && el.nextElementSibling) {
+        el.nextElementSibling.textContent = money(safe);
+      }
+
+      if (/^Over Safe Offer$/i.test(txt) && el.nextElementSibling) {
+        el.nextElementSibling.textContent = money(over);
+      }
+
+      if (/^Customer Asking Price$/i.test(txt) && el.nextElementSibling && /\$/.test(el.nextElementSibling.textContent || "")) {
+        el.nextElementSibling.textContent = money(ask);
+      }
+    });
+  }
+
+  var rewriteQueued = false;
+
+  function scheduleRewrite() {
+    if (rewriteQueued) return;
+    rewriteQueued = true;
+
+    setTimeout(function() {
+      rewriteQueued = false;
+      rewriteTextNodes(document.body);
+    }, 50);
+  }
+
+  function runPatchWindow() {
+    rewriteTextNodes(document.body);
+
+    var attempts = 0;
+    var timer = setInterval(function() {
+      rewriteTextNodes(document.body);
+      attempts += 1;
+      if (attempts >= 40) clearInterval(timer);
+    }, 250);
+  }
+
+  function start() {
+    var form = byId("gw-live-teaser-form");
+    var slider = byId("gw-target-margin");
+    var platform = byId("gw-platform");
+    var button = document.querySelector("button[type='submit'], #gw-live-teaser-form button");
+
+    if (form) form.addEventListener("submit", runPatchWindow, true);
+    if (button) button.addEventListener("click", runPatchWindow, true);
+
+    if (slider) {
+      slider.addEventListener("input", runPatchWindow);
+      slider.addEventListener("change", runPatchWindow);
+    }
+
+    if (platform) platform.addEventListener("change", runPatchWindow);
+
+    if (document.body && window.MutationObserver) {
+      var observer = new MutationObserver(scheduleRewrite);
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    runPatchWindow();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+<script id="gw-offer-verdict-consistency-patch">
+(function gwOfferVerdictConsistencyPatch() {
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function money(n) {
+    var value = Number(n);
+    if (!Number.isFinite(value)) value = 0;
+    return "$" + value.toFixed(2);
+  }
+
+  function parseMoney(s) {
+    var match = String(s || "").match(/\$?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/);
+    return match ? Number(match[1].replace(/,/g, "")) : null;
+  }
+
+  function currentMargin() {
+    var slider = byId("gw-target-margin");
+    var raw = slider ? Number(slider.value) : 25;
+    if (!Number.isFinite(raw)) return 25;
+    return Math.max(1, Math.min(100, Math.round(raw)));
+  }
+
+  function isWalkInMode() {
+    var platform = byId("gw-platform");
+    var value = platform ? String(platform.value || "").toLowerCase() : "";
+    return value === "pawn_intake" || value === "walk_in";
+  }
+
+  function currentAsk() {
+    var price = byId("gw-price");
+    var raw = price ? Number(price.value) : NaN;
+    return Number.isFinite(raw) ? raw : null;
+  }
+
+  function fairLow() {
+    var text = document.body ? document.body.innerText : "";
+    var match =
+      text.match(/Fair Range\s*\n?\s*\$([0-9,.]+)/i) ||
+      text.match(/Fair market range:\s*\$([0-9,.]+)/i);
+    return match ? parseMoney(match[1]) : null;
+  }
+
+  function safeOffer() {
+    var low = fairLow();
+    if (!Number.isFinite(low) || low <= 0) return null;
+    return low * (1 - currentMargin() / 100);
+  }
+
+  function computedVerdict(existingVerdict, ask, safe) {
+    if (String(existingVerdict || "").trim().toUpperCase() === "REFUSE") {
+      return "REFUSE";
+    }
+    return ask <= safe ? "PASS" : "FAIL";
+  }
+
+  function setRowValue(labelRegex, value) {
+    Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, h2, h3, li")).forEach(function(el) {
+      var txt = String(el.textContent || "").trim();
+
+      if (labelRegex.test(txt) && el.nextElementSibling) {
+        el.nextElementSibling.textContent = value;
+      }
+    });
+  }
+
+  function setRowLabelAndValue(labelRegex, label, value) {
+    Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, h2, h3, li")).forEach(function(el) {
+      var txt = String(el.textContent || "").trim();
+
+      if (labelRegex.test(txt) && el.nextElementSibling) {
+        el.textContent = label;
+        el.nextElementSibling.textContent = value;
+      }
+    });
+  }
+
+  function rewriteInlineText(root, verdict, ask, safe, deltaLabel, deltaAmount) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+
+    while ((node = walker.nextNode())) {
+      var s = node.nodeValue;
+      var original = s;
+
+      s = s
+        .replace(/Under Safe Buy/g, "Under Safe Offer")
+        .replace(/Over Safe Buy/g, "Over Safe Offer")
+        .replace(/Max Safe Buy/g, "Max Safe Offer")
+        .replace(/max safe buy/gi, "max safe offer")
+        .replace(/Buy Price/g, "Customer Asking Price")
+        .replace(/buy price entered/gi, "customer asking price entered")
+        .replace(/buy price/gi, "customer asking price")
+        .replace(/safe-buy discipline/gi, "safe-offer discipline")
+        .replace(/before buying/gi, "before offering");
+
+      s = s.replace(
+        /Price at or below max safe offer:\s*\$[0-9,.]+/gi,
+        "Price at or below max safe offer: " + money(safe)
+      );
+
+      s = s.replace(
+        /Max safe offer:\s*\$[0-9,.]+/gi,
+        "Max safe offer: " + money(safe)
+      );
+
+      s = s.replace(
+        /Customer asking price entered:\s*\$[0-9,.]+/gi,
+        "Customer asking price entered: " + money(ask)
+      );
+
+      s = s.replace(
+        /Price stays above max safe offer\./gi,
+        ask > safe ? "Price stays above max safe offer." : "Price is at or below max safe offer."
+      );
+
+      if (ask > safe) {
+        s = s.replace(
+          /The customer asking price is inside GarnettWork's safe-offer discipline for this lane\./gi,
+          "The customer asking price is above GarnettWork's max safe offer for this lane."
+        );
+        s = s.replace(
+          /The item appears clean enough to consider, based on the available proof\./gi,
+          "Evidence is sufficient and the deal is within GarnettWork's safe-offer discipline."
+        );
+      } else {
+        s = s.replace(
+          /The customer asking price is above GarnettWork's max safe offer for this lane\./gi,
+          "The customer asking price is inside GarnettWork's safe-offer discipline for this lane."
+        );
+      }
+
+      if (s !== original) node.nodeValue = s;
+    }
+  }
+
+  function applyConsistency() {
+    if (!isWalkInMode()) return;
+
+    var ask = currentAsk();
+    var safe = safeOffer();
+
+    if (!Number.isFinite(ask) || !Number.isFinite(safe)) return;
+
+    var rawExistingVerdict = "";
+    Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, h2, h3")).forEach(function(el) {
+      var txt = String(el.textContent || "").trim();
+      if (/^Final Verdict$/i.test(txt) && el.nextElementSibling) {
+        rawExistingVerdict = el.nextElementSibling.textContent;
+      }
+    });
+
+    var verdict = computedVerdict(rawExistingVerdict, ask, safe);
+    var diff = ask - safe;
+    var deltaLabel = diff > 0 ? "Over Safe Offer" : "Under Safe Offer";
+    var deltaAmount = Math.abs(diff);
+
+    setRowValue(/^Max Safe Offer$/i, money(safe));
+    setRowValue(/^Customer Asking Price$/i, money(ask));
+    setRowLabelAndValue(/^(Under Safe Buy|Under Safe Offer|Over Safe Buy|Over Safe Offer)$/i, deltaLabel, money(deltaAmount));
+
+    Array.prototype.slice.call(document.querySelectorAll("div, span, strong, p, h2, h3")).forEach(function(el) {
+      var txt = String(el.textContent || "").trim();
+
+      if (/^Teaser Verdict$/i.test(txt) && el.nextElementSibling) {
+        if (String(el.nextElementSibling.textContent || "").trim().toUpperCase() !== "REFUSE") {
+          el.nextElementSibling.textContent = verdict;
+        }
+      }
+
+      if (/^Final Verdict$/i.test(txt) && el.nextElementSibling) {
+        if (String(el.nextElementSibling.textContent || "").trim().toUpperCase() !== "REFUSE") {
+          el.nextElementSibling.textContent = verdict;
+        }
+      }
+    });
+
+    rewriteInlineText(document.body, verdict, ask, safe, deltaLabel, deltaAmount);
+  }
+
+  var queued = false;
+
+  function scheduleApply() {
+    if (queued) return;
+    queued = true;
+
+    setTimeout(function() {
+      queued = false;
+      applyConsistency();
+    }, 80);
+  }
+
+  function runPatchWindow() {
+    applyConsistency();
+
+    var attempts = 0;
+    var timer = setInterval(function() {
+      applyConsistency();
+      attempts += 1;
+      if (attempts >= 24) clearInterval(timer);
+    }, 250);
+  }
+
+  function start() {
+    var form = byId("gw-live-teaser-form");
+    var slider = byId("gw-target-margin");
+    var platform = byId("gw-platform");
+
+    if (form) form.addEventListener("submit", runPatchWindow, true);
+
+    if (slider) {
+      slider.addEventListener("input", runPatchWindow);
+      slider.addEventListener("change", runPatchWindow);
+    }
+
+    if (platform) platform.addEventListener("change", runPatchWindow);
+
+    if (document.body && window.MutationObserver) {
+      var observer = new MutationObserver(scheduleApply);
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    runPatchWindow();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+  <script id="gw-cinematic-scroll-script">
+    (function () {
+      var shell, sticky, raf = 0;
+
+      function clamp01(n) {
+        return Math.max(0, Math.min(1, n));
+      }
+
+      function update() {
+        raf = 0;
+        if (!shell || !sticky) return;
+
+        var rect = shell.getBoundingClientRect();
+        var maxTravel = Math.max(1, shell.offsetHeight - window.innerHeight);
+        var travelled = Math.min(maxTravel, Math.max(0, -rect.top));
+        var progress = clamp01(travelled / maxTravel);
+
+        sticky.style.setProperty("--gw-progress", progress.toFixed(4));
+      }
+
+      function schedule() {
+        if (!raf) raf = requestAnimationFrame(update);
+      }
+
+      function start() {
+        shell = document.getElementById("gw-cinematic-shell");
+        sticky = document.getElementById("gw-cinematic-sticky");
+        if (!shell || !sticky) return;
+
+        update();
+        window.addEventListener("scroll", schedule, { passive:true });
+        window.addEventListener("resize", schedule);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+
+
+  <script id="gw-section2-truth-layer-script">
+    (function () {
+      function start() {
+        var section = document.getElementById("gw-truth-layer");
+        if (!section) return;
+
+        if (!("IntersectionObserver" in window)) {
+          section.classList.add("is-visible");
+          return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              section.classList.add("is-visible");
+              observer.disconnect();
+            }
+          });
+        }, { threshold:0.24 });
+
+        observer.observe(section);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+
+
+  <script id="gw-cinematic-nav-script">
+    (function () {
+      function start() {
+        var nav = document.querySelector(".gw-cinematic-nav");
+        if (!nav) return;
+
+        function sync() {
+          nav.classList.toggle("is-scrolled", window.scrollY > 24);
+        }
+
+        sync();
+        window.addEventListener("scroll", sync, { passive:true });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+
+
+<script id="gw-receipt-shift-v2">
+(function(){
+  function norm(t){
+    return (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function tagReceiptCard(){
+    const nodes = Array.from(document.querySelectorAll("div,section,article,aside"));
+    let label = null;
+
+    for(const el of nodes){
+      const txt = norm(el.textContent);
+      if(txt.includes("truth engine receipt")){
+        label = el;
+        break;
+      }
+    }
+
+    if(!label) return;
+
+    let card = label.closest('[class*="card"],[class*="panel"],[class*="receipt"],section,article,div');
+    while(card && card.parentElement){
+      const r = card.getBoundingClientRect();
+      if(r.width > 240 && r.height > 140) break;
+      card = card.parentElement;
+    }
+
+    if(card){
+      card.classList.add("gw-receipt-shift-target");
+    }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", tagReceiptCard);
+  } else {
+    tagReceiptCard();
+  }
+})();
+</script>
+
+
+<script id="gw-hero-realign-v5-js">
+(function(){
+
+  function findTruthEngineCard(){
+    /* Prefer the card already tagged by the earlier receipt positioning code. */
+    let card = document.querySelector(".gw-receipt-shift-target");
+    if(card) return card;
+
+    /* Fallback: locate the visible Truth Engine panel by its text. */
+    const nodes = Array.from(
+      document.querySelectorAll("aside,article,section,div")
+    );
+
+    const hit = nodes.find(function(el){
+      const txt = (el.textContent || "")
+        .replace(/\s+/g," ")
+        .trim()
+        .toLowerCase();
+
+      return txt.includes("truth engine") &&
+             (
+               txt.includes("evidence online") ||
+               txt.includes("truth receipt")
+             );
+    });
+
+    if(!hit) return null;
+
+    let el = hit;
+
+    while(el && el.parentElement){
+      const r = el.getBoundingClientRect();
+
+      if(r.width >= 300 && r.height >= 70){
+        return el;
+      }
+
+      el = el.parentElement;
+    }
+
+    return hit;
+  }
+
+
+  function alignHero(){
+    if(window.innerWidth <= 760) return;
+
+    const hero = document.querySelector(".gw-hero-left");
+    const title = document.querySelector(".gw-hero-title");
+    const receipt = findTruthEngineCard();
+
+    if(!hero || !title || !receipt) return;
+
+    /*
+      Reset before measuring so repeated calls don't accumulate offsets.
+    */
+    hero.style.setProperty("--gw-hero-align-y", "0px");
+
+    requestAnimationFrame(function(){
+
+      const titleRect = title.getBoundingClientRect();
+      const receiptRect = receipt.getBoundingClientRect();
+
+      const delta = receiptRect.top - titleRect.top;
+
+      hero.style.setProperty(
+        "--gw-hero-align-y",
+        delta.toFixed(1) + "px"
+      );
+
+      console.log(
+        "GW_HERO_ALIGNMENT",
+        {
+          titleTop:titleRect.top,
+          receiptTop:receiptRect.top,
+          appliedDelta:delta
+        }
+      );
+    });
+  }
+
+
+  function start(){
+    alignHero();
+
+    setTimeout(alignHero, 200);
+    setTimeout(alignHero, 700);
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", start);
+  }else{
+    start();
+  }
+
+  window.addEventListener("resize", function(){
+    clearTimeout(window.__gwHeroAlignTimer);
+    window.__gwHeroAlignTimer = setTimeout(alignHero, 120);
+  });
+
+})();
+</script>
+
+</body>
+</html>
