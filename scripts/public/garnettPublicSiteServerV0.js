@@ -4,7 +4,9 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.GARNETT_PUBLIC_SITE_PORT || 8792);
-const HOST = String(process.env.GARNETT_PUBLIC_SITE_HOST || "0.0.0.0");
+// Staging is private by default. An operator must explicitly configure a
+// host if they intend to expose this beta service through an approved path.
+const HOST = String(process.env.GARNETT_PUBLIC_SITE_HOST || "127.0.0.1");
 const ROOT = path.resolve(
   process.env.GARNETT_PUBLIC_SITE_ROOT || "/root/space-agent/site/garnettwork"
 );

@@ -5,7 +5,8 @@ const assert = require("node:assert/strict");
 
 const {
   parseGetItemResponse,
-  classifyGetItem
+  classifyGetItem,
+  resolveEbayGetItem
 } = require("../scripts/outcomes/ebayTradingGetItem.cjs");
 
 function responseXml({
@@ -86,6 +87,7 @@ test("active listing remains unresolved", () => {
   assert.equal(result.status, "ACTIVE_CONFIRMED");
   assert.equal(result.outcome_status, null);
   assert.equal(result.authoritative_terminal, false);
+  assert.equal(result.authoritative_current_listing, true);
 });
 
 test("mismatched item identity cannot create an outcome", () => {
@@ -108,4 +110,39 @@ test("failed API acknowledgement cannot create an outcome", () => {
 
   assert.equal(result.status, "TRADING_API_FAILURE");
   assert.equal(result.outcome_status, null);
+});
+
+test("missing Trading credentials fail closed before any resolver request", async () => {
+  let fetchCalled = false;
+
+  const result = await resolveEbayGetItem("366490507217", {
+    token: "",
+    fetchImpl: async () => {
+      fetchCalled = true;
+      throw new Error("should not run");
+    }
+  });
+
+  assert.equal(fetchCalled, false);
+  assert.equal(result.status, "TRADING_TOKEN_MISSING");
+  assert.equal(result.authoritative_terminal, false);
+  assert.equal(result.authoritative_current_listing, false);
+  assert.equal(result.authoritative_sold, false);
+  assert.equal(result.outcome_status, null);
+});
+
+test("resolver failures cannot create an authoritative outcome", async () => {
+  const result = await resolveEbayGetItem("366490507217", {
+    token: "test-token-not-a-secret",
+    fetchImpl: async () => {
+      throw new Error("simulated resolver outage");
+    }
+  });
+
+  assert.equal(result.status, "TRADING_RESOLVER_ERROR");
+  assert.equal(result.authoritative_terminal, false);
+  assert.equal(result.authoritative_current_listing, false);
+  assert.equal(result.authoritative_sold, false);
+  assert.equal(result.outcome_status, null);
+  assert.match(result.error, /simulated resolver outage/);
 });

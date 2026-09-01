@@ -127,9 +127,55 @@ function canonicalizeEbayListingUrl(value) {
   };
 }
 
+function resolveListingIdentity(input = {}) {
+  const rawUrl = String(input.listing_url || "").trim();
 
-async function inspectEbayListingEvidence(itemId) {
-  const evidence = await resolveEbayGetItem(itemId);
+  if (!rawUrl) {
+    return {
+      ok: true,
+      error: null,
+      url: "",
+      item_id: null,
+      supplied_item_id: null
+    };
+  }
+
+  const canonical = canonicalizeEbayListingUrl(rawUrl);
+
+  if (!canonical.ok) {
+    return {
+      ...canonical,
+      supplied_item_id: null
+    };
+  }
+
+  const suppliedItemId = ebayItemIdFrom(input.item_id);
+
+  if (suppliedItemId && suppliedItemId !== canonical.item_id) {
+    return {
+      ok: false,
+      error: "LISTING_ITEM_ID_MISMATCH",
+      url: canonical.url,
+      item_id: canonical.item_id,
+      supplied_item_id: suppliedItemId
+    };
+  }
+
+  return {
+    ok: true,
+    error: null,
+    url: canonical.url,
+    item_id: canonical.item_id,
+    supplied_item_id: suppliedItemId || null
+  };
+}
+
+
+async function inspectEbayListingEvidence(
+  itemId,
+  { resolveListing = resolveEbayGetItem } = {}
+) {
+  const evidence = await resolveListing(itemId);
 
   const structureValid =
     evidence?.structure_valid === true;
@@ -137,6 +183,9 @@ async function inspectEbayListingEvidence(itemId) {
   const identityMatched =
     structureValid &&
     String(evidence?.item_id || "") === String(itemId);
+
+  const authoritativeCurrentListing =
+    evidence?.authoritative_current_listing === true;
 
   /*
     For a CURRENT BUY decision, only an authoritative ACTIVE
@@ -148,6 +197,7 @@ async function inspectEbayListingEvidence(itemId) {
   */
   const verifiedForCurrentPurchase =
     identityMatched &&
+    authoritativeCurrentListing &&
     evidence?.status === "ACTIVE_CONFIRMED";
 
   return {
@@ -161,6 +211,8 @@ async function inspectEbayListingEvidence(itemId) {
 
     structure_valid: structureValid,
     identity_matched: identityMatched,
+    authoritative_current_listing:
+      authoritativeCurrentListing,
 
     verified_for_current_purchase:
       verifiedForCurrentPurchase,
@@ -665,7 +717,13 @@ function send(res, status, obj) {
   res.end(text);
 }
 
-const server = http.createServer(async (req, res) => {
+function createVerifyListingServer(
+  {
+    resolveListing = resolveEbayGetItem,
+    persistenceEnabled = BETA_PERSISTENCE_ENABLED
+  } = {}
+) {
+  return http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
   if (req.method === "OPTIONS") return send(res, 200, { ok: true });
@@ -696,22 +754,15 @@ const server = http.createServer(async (req, res) => {
 
       Caller-supplied item_id may never override the URL identity.
     */
-    const rawUrl =
-      String(input.listing_url || "").trim();
+    const listingIdentity = resolveListingIdentity(input);
 
-    let listingUrl = "";
-    let itemId = null;
-
-    if (rawUrl) {
-      const canonical =
-        canonicalizeEbayListingUrl(rawUrl);
-
-      if (!canonical.ok) {
+    if (!listingIdentity.ok) {
+      if (listingIdentity.error !== "LISTING_ITEM_ID_MISMATCH") {
         return send(res, 200, {
           verdict: "REFUSE",
           authoritative_verdict: false,
           confidence: 0.0,
-          error: canonical.error,
+          error: listingIdentity.error,
           evidence_status: "LIMITED_UNVERIFIED",
           truth_boundary_reason: "INVALID_LISTING_IDENTITY",
           listing_evidence: "not_resolved",
@@ -722,36 +773,28 @@ const server = http.createServer(async (req, res) => {
         });
       }
 
-      listingUrl = canonical.url;
-      itemId = canonical.item_id;
-
-      const suppliedItemId =
-        ebayItemIdFrom(input.item_id);
-
-      if (
-        suppliedItemId &&
-        suppliedItemId !== itemId
-      ) {
-        return send(res, 200, {
-          verdict: "REFUSE",
-          authoritative_verdict: false,
-          confidence: 0.0,
-          error: "LISTING_ITEM_ID_MISMATCH",
-          evidence_status: "LIMITED_UNVERIFIED",
-          truth_boundary_reason: "LISTING_ITEM_ID_MISMATCH",
-          input_query: {
-            listing_url: listingUrl,
-            url_item_id: itemId,
-            supplied_item_id: suppliedItemId
-          },
-          listing_evidence: "identity_mismatch",
-          decision_record_id: null,
-          decision_receipt_id: null,
-          outcome_tracking_id: null,
-          persistence_skipped: "LISTING_ITEM_ID_MISMATCH"
-        });
-      }
+      return send(res, 200, {
+        verdict: "REFUSE",
+        authoritative_verdict: false,
+        confidence: 0.0,
+        error: "LISTING_ITEM_ID_MISMATCH",
+        evidence_status: "LIMITED_UNVERIFIED",
+        truth_boundary_reason: "LISTING_ITEM_ID_MISMATCH",
+        input_query: {
+          listing_url: listingIdentity.url,
+          url_item_id: listingIdentity.item_id,
+          supplied_item_id: listingIdentity.supplied_item_id
+        },
+        listing_evidence: "identity_mismatch",
+        decision_record_id: null,
+        decision_receipt_id: null,
+        outcome_tracking_id: null,
+        persistence_skipped: "LISTING_ITEM_ID_MISMATCH"
+      });
     }
+
+    const listingUrl = listingIdentity.url;
+    const itemId = listingIdentity.item_id;
     // Evaluate lane solely on pure title or manual, un-inferred lane markers
     const lane = detectLane({
       ...input,
@@ -818,7 +861,10 @@ const server = http.createServer(async (req, res) => {
       verified market evidence.
     */
     const listingEvidence =
-      await inspectEbayListingEvidence(itemId);
+      await inspectEbayListingEvidence(
+        itemId,
+        { resolveListing }
+      );
 
     const boundedResponse =
       enforceBetaTruthBoundary(
@@ -844,7 +890,7 @@ const server = http.createServer(async (req, res) => {
       Staging/beta persistence defaults OFF.
       Turning this on later requires an explicit operator action.
     */
-    if (!BETA_PERSISTENCE_ENABLED) {
+    if (!persistenceEnabled) {
       return send(res, 200, {
         ...response,
         decision_record_id: null,
@@ -867,8 +913,22 @@ const server = http.createServer(async (req, res) => {
   }
 
   return send(res, 404, { error: "not_found" });
-});
+  });
+}
 
-server.listen(PORT, "127.0.0.1", () => {
-  console.log(`GarnettWork verify-listing API v0 listening on http://127.0.0.1:${PORT}`);
-});
+if (require.main === module) {
+  const server = createVerifyListingServer();
+
+  server.listen(PORT, "127.0.0.1", () => {
+    console.log(`GarnettWork verify-listing API v0 listening on http://127.0.0.1:${PORT}`);
+  });
+}
+
+module.exports = {
+  BETA_PERSISTENCE_ENABLED,
+  canonicalizeEbayListingUrl,
+  resolveListingIdentity,
+  inspectEbayListingEvidence,
+  enforceBetaTruthBoundary,
+  createVerifyListingServer
+};

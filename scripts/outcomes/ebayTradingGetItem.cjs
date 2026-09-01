@@ -248,8 +248,77 @@ function directChildren(xml, wantedName) {
   return found;
 }
 
+function topLevelElements(xml) {
+  const source = String(xml || "");
+  const scanned = xmlTokens(source);
+
+  if (!scanned.ok) {
+    return { ok: false, elements: [] };
+  }
+
+  const stack = [];
+  const elements = [];
+
+  for (const token of scanned.tokens) {
+    if (token.type === "self") {
+      if (stack.length === 0) {
+        elements.push({
+          name: token.name,
+          attrs: token.attrs,
+          inner: "",
+          full: source.slice(token.start, token.end)
+        });
+      }
+      continue;
+    }
+
+    if (token.type === "open") {
+      stack.push({
+        name: token.name,
+        attrs: token.attrs,
+        start: token.start,
+        innerStart: token.end
+      });
+      continue;
+    }
+
+    const opened = stack.pop();
+
+    if (!opened || opened.name !== token.name) {
+      return { ok: false, elements: [] };
+    }
+
+    if (stack.length === 0) {
+      elements.push({
+        name: opened.name,
+        attrs: opened.attrs,
+        inner: source.slice(opened.innerStart, token.start),
+        full: source.slice(opened.start, token.end)
+      });
+    }
+  }
+
+  return {
+    ok: stack.length === 0,
+    elements: stack.length === 0 ? elements : []
+  };
+}
+
 function directChild(xml, name) {
   return directChildren(xml, name)[0] || null;
+}
+
+function oneDirectChild(xml, name) {
+  const children = directChildren(xml, name);
+
+  return {
+    child: children.length === 1 ? children[0] : null,
+    count: children.length
+  };
+}
+
+function singularChildError(prefix, count) {
+  return `${prefix}_${count === 0 ? "MISSING" : "DUPLICATE"}`;
 }
 
 function directText(xml, name) {
@@ -342,9 +411,31 @@ function parseGetItemResponse(xml, expectedItemId) {
     SellingStatus, QuantitySold, CurrentPrice, or ItemID.
   */
 
-  const root = directChild(xml, "GetItemResponse");
+  const topLevel = topLevelElements(xml);
 
-  if (!root) {
+  if (!topLevel.ok) {
+    return invalidStructure(
+      expectedItemId,
+      null,
+      [],
+      "GET_ITEM_RESPONSE_MALFORMED"
+    );
+  }
+
+  if (topLevel.elements.length !== 1) {
+    return invalidStructure(
+      expectedItemId,
+      null,
+      [],
+      topLevel.elements.length === 0
+        ? "GET_ITEM_RESPONSE_MISSING"
+        : "GET_ITEM_RESPONSE_DUPLICATE"
+    );
+  }
+
+  const root = topLevel.elements[0];
+
+  if (root.name !== "GetItemResponse") {
     return invalidStructure(
       expectedItemId,
       null,
@@ -353,29 +444,103 @@ function parseGetItemResponse(xml, expectedItemId) {
     );
   }
 
-  const ack = directText(root.inner, "Ack");
+  const ackField = oneDirectChild(root.inner, "Ack");
   const errors = directErrors(root.inner);
 
-  const item = directChild(root.inner, "Item");
+  if (!ackField.child) {
+    return invalidStructure(
+      expectedItemId,
+      null,
+      errors,
+      singularChildError("ACK", ackField.count)
+    );
+  }
+
+  const ack = decodeXml(
+    String(ackField.child.inner || "").replace(/<[^>]+>/g, "")
+  );
+
+  const itemField = oneDirectChild(root.inner, "Item");
+  const item = itemField.child;
 
   if (!item) {
     return invalidStructure(
       expectedItemId,
       ack,
       errors,
-      "ITEM_MISSING"
+      singularChildError("ITEM", itemField.count)
     );
   }
 
-  const sellingStatus =
-    directChild(item.inner, "SellingStatus");
+  const itemIdField = oneDirectChild(item.inner, "ItemID");
+
+  if (!itemIdField.child) {
+    return invalidStructure(
+      expectedItemId,
+      ack,
+      errors,
+      singularChildError("ITEM_ID", itemIdField.count)
+    );
+  }
+
+  const sellingStatusField =
+    oneDirectChild(item.inner, "SellingStatus");
+  const sellingStatus = sellingStatusField.child;
 
   if (!sellingStatus) {
     return invalidStructure(
       expectedItemId,
       ack,
       errors,
-      "SELLING_STATUS_MISSING"
+      singularChildError(
+        "SELLING_STATUS",
+        sellingStatusField.count
+      )
+    );
+  }
+
+  const listingStatusField =
+    oneDirectChild(sellingStatus.inner, "ListingStatus");
+
+  if (!listingStatusField.child) {
+    return invalidStructure(
+      expectedItemId,
+      ack,
+      errors,
+      singularChildError(
+        "LISTING_STATUS",
+        listingStatusField.count
+      )
+    );
+  }
+
+  const quantitySoldField =
+    oneDirectChild(sellingStatus.inner, "QuantitySold");
+
+  if (!quantitySoldField.child) {
+    return invalidStructure(
+      expectedItemId,
+      ack,
+      errors,
+      singularChildError(
+        "QUANTITY_SOLD",
+        quantitySoldField.count
+      )
+    );
+  }
+
+  const currentPriceField =
+    oneDirectChild(sellingStatus.inner, "CurrentPrice");
+
+  if (!currentPriceField.child) {
+    return invalidStructure(
+      expectedItemId,
+      ack,
+      errors,
+      singularChildError(
+        "CURRENT_PRICE",
+        currentPriceField.count
+      )
     );
   }
 
@@ -383,9 +548,9 @@ function parseGetItemResponse(xml, expectedItemId) {
     directChild(item.inner, "ListingDetails");
 
   const quantityRaw =
-    directText(
-      sellingStatus.inner,
-      "QuantitySold"
+    decodeXml(
+      String(quantitySoldField.child.inner || "")
+        .replace(/<[^>]+>/g, "")
     );
 
   const quantitySold =
@@ -394,20 +559,23 @@ function parseGetItemResponse(xml, expectedItemId) {
       ? Number(quantityRaw)
       : null;
 
-  const currentPrice =
-    directCurrentPrice(sellingStatus.inner);
+  const currentPrice = directCurrentPrice(
+    sellingStatus.inner
+  );
 
   return {
     ack,
-    item_id: directText(item.inner, "ItemID"),
+    item_id: decodeXml(
+      String(itemIdField.child.inner || "")
+        .replace(/<[^>]+>/g, "")
+    ),
     expected_item_id: String(expectedItemId),
     title: directText(item.inner, "Title"),
 
-    listing_status:
-      directText(
-        sellingStatus.inner,
-        "ListingStatus"
-      ),
+    listing_status: decodeXml(
+      String(listingStatusField.child.inner || "")
+        .replace(/<[^>]+>/g, "")
+    ),
 
     quantity_sold: quantitySold,
 
@@ -442,6 +610,7 @@ function classifyGetItem(parsed) {
     return {
       status: "TRADING_STRUCTURE_INVALID",
       authoritative_terminal: false,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: null,
       sale_price: null
@@ -452,6 +621,7 @@ function classifyGetItem(parsed) {
     return {
       status: "TRADING_API_FAILURE",
       authoritative_terminal: false,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: null
     };
@@ -461,6 +631,7 @@ function classifyGetItem(parsed) {
     return {
       status: "IDENTITY_MISMATCH",
       authoritative_terminal: false,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: null
     };
@@ -470,6 +641,7 @@ function classifyGetItem(parsed) {
     return {
       status: "ACTIVE_CONFIRMED",
       authoritative_terminal: false,
+      authoritative_current_listing: true,
       authoritative_sold: false,
       outcome_status: null
     };
@@ -483,6 +655,7 @@ function classifyGetItem(parsed) {
       return {
         status: "ENDED_PENDING_VERIFY",
         authoritative_terminal: false,
+        authoritative_current_listing: false,
         authoritative_sold: false,
         outcome_status: null
       };
@@ -497,6 +670,7 @@ function classifyGetItem(parsed) {
         return {
           status: "SOLD_PENDING_VERIFY",
           authoritative_terminal: false,
+          authoritative_current_listing: false,
           authoritative_sold: false,
           outcome_status: null
         };
@@ -504,6 +678,7 @@ function classifyGetItem(parsed) {
       return {
         status: "SOLD_CONFIRMED",
         authoritative_terminal: true,
+        authoritative_current_listing: false,
         authoritative_sold: true,
         outcome_status: "SOLD_VERIFIED",
         // This field is the price parsed from the directly fetched Trading
@@ -516,6 +691,7 @@ function classifyGetItem(parsed) {
     return {
       status: "ENDED_NO_SALE_CONFIRMED",
       authoritative_terminal: true,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: "ENDED_NO_SALE",
       sale_price: null
@@ -525,6 +701,7 @@ function classifyGetItem(parsed) {
   return {
     status: "UNKNOWN_LISTING_STATUS",
     authoritative_terminal: false,
+    authoritative_current_listing: false,
     authoritative_sold: false,
     outcome_status: null
   };
@@ -542,6 +719,7 @@ async function resolveEbayGetItem(
     return {
       status: "TRADING_TOKEN_MISSING",
       authoritative_terminal: false,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: null,
       resolver_version: RESOLVER_VERSION
@@ -588,6 +766,7 @@ async function resolveEbayGetItem(
     return {
       status: "TRADING_RESOLVER_ERROR",
       authoritative_terminal: false,
+      authoritative_current_listing: false,
       authoritative_sold: false,
       outcome_status: null,
       error: error.message,
